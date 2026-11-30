@@ -13,6 +13,8 @@ export const socialLinks = [
   'tiktok',
   'weibo',
   'steam',
+  'threads',
+  'linkedin',
   'bilibili',
   'zhihu',
   'coolapk',

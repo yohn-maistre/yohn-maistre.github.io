@@ -1,5 +1,4 @@
 ---
-import { prod } from '@yohn-maistre/astro-pure-fork/server'
 import type { SiteMeta } from '@yohn-maistre/astro-pure-fork/types'
 
 import config from '../site.config'
@@ -21,6 +20,8 @@ const enPath = stripIdPrefix(currentPath)
 const idPath = enPath === '/' ? '/id' : `/id${enPath}`
 const enUrl = new URL(enPath, Astro.site).href
 const idUrl = new URL(idPath, Astro.site).href
+const isIndonesian = currentPath === '/id' || currentPath.startsWith('/id/')
+const ogLocale = isIndonesian ? 'id_ID' : config.locale.attrs
 ---
 
 <meta charset='utf-8' />
@@ -65,7 +66,8 @@ const idUrl = new URL(idPath, Astro.site).href
 <meta content={config.author} name='author' />
 
 {/* Theme Color */}
-<meta content='' name='theme-color' />
+<meta content='#fbfcfd' media='(prefers-color-scheme: light)' name='theme-color' />
+<meta content='#0b0b10' media='(prefers-color-scheme: dark)' name='theme-color' />
 
 {/* Open Graph / Facebook */}
 <meta content={articleDate ? 'article' : 'website'} property='og:type' />
@@ -73,7 +75,7 @@ const idUrl = new URL(idPath, Astro.site).href
 <meta content={description} property='og:description' />
 <meta content={canonicalURL} property='og:url' />
 <meta content={config.title} property='og:site_name' />
-<meta content={config.locale.attrs} property='og:locale' />
+<meta content={ogLocale} property='og:locale' />
 <meta content={socialImageURL} property='og:image' />
 <meta content='1200' property='og:image:width' />
 <meta content='630' property='og:image:height' />
@@ -114,14 +116,3 @@ const idUrl = new URL(idPath, Astro.site).href
 
 {/* Styles */}
 <link rel='stylesheet' href='/styles/global.css' />
-
-{
-  /* User script*/
-  prod && (
-    <script>
-      console.log( '%c Astro Theme Pure %c https://github.com/cworld1/astro-theme-pure/',
-      'color:#fff;background:linear-gradient(90deg,#448bff,#44e9ff);padding:5px 0;',
-      'color:#000;background:linear-gradient(90deg,#44e9ff,#ffffff);padding:5px 10px 5px 0px;' )
-    </script>
-  )
-}
