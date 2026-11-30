@@ -1,0 +1,123 @@
+---
+import { Icon } from 'astro-icon/components'
+import PageLayout from '@/layouts/BaseLayout.astro'
+
+const meta = {
+  title: 'Resume',
+  description: 'Resume Yose Marthin Giyay — AI/ML Engineer, Sistem Agentik, LLM & ML Klasik.'
+}
+---
+
+<PageLayout {meta} highlightColor='#659EB9'>
+  <main class='mx-auto flex w-full max-w-4xl flex-col gap-y-6 pb-10'>
+    <header class='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+      <div>
+        <a
+          href='/id'
+          class='mb-3 inline-flex items-center gap-1.5 rounded-lg border bg-muted/50 px-2.5 py-1 text-xs font-medium text-muted-foreground no-underline transition hover:bg-muted hover:text-foreground'
+        >
+          <Icon name='lucide:arrow-left' class='size-3.5' aria-hidden='true' />
+          Kembali
+        </a>
+        <h1 class='text-3xl font-bold tracking-tight text-foreground'>Resume</h1>
+        <p class='mt-1 text-sm text-muted-foreground'>
+          AI/ML Engineer · Sistem Agentik · LLM &amp; ML Klasik · Jakarta &amp; Papua, Indonesia
+        </p>
+      </div>
+
+      <div class='flex flex-wrap items-center gap-2'>
+        <a
+          href='/resume.pdf'
+          download='Yose-Marthin-Giyay-Resume.pdf'
+          class='inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary no-underline transition hover:bg-primary/20'
+        >
+          <Icon name='lucide:download' class='size-4' aria-hidden='true' />
+          Unduh PDF
+        </a>
+        <a
+          href='/resume.pdf'
+          target='_blank'
+          rel='noopener noreferrer'
+          class='inline-flex items-center gap-2 rounded-xl border bg-background px-3.5 py-2 text-sm font-medium text-foreground no-underline transition hover:bg-muted'
+        >
+          <Icon name='lucide:external-link' class='size-4' aria-hidden='true' />
+          Buka PDF asli
+        </a>
+      </div>
+    </header>
+
+    <section
+      aria-label='Penampil PDF Resume'
+      class='overflow-hidden rounded-2xl border bg-muted/30 shadow-sm'
+    >
+      <object
+        data='/resume.pdf#view=FitH&toolbar=1'
+        type='application/pdf'
+        class='block h-[76vh] min-h-[560px] w-full'
+      >
+        <iframe
+          src='/resume.pdf#view=FitH'
+          title='Yose Marthin Giyay — Resume PDF'
+          class='block h-[76vh] min-h-[560px] w-full border-0'
+        >
+        </iframe>
+        <div class='flex flex-col items-center justify-center gap-4 px-6 py-16 text-center'>
+          <p class='max-w-md text-sm text-muted-foreground'>
+            Peramban Anda belum mendukung tampilan PDF langsung di halaman ini. Silakan buka atau unduh berkas PDF-nya.
+          </p>
+          <a
+            href='/resume.pdf'
+            target='_blank'
+            rel='noopener noreferrer'
+            class='inline-flex items-center gap-2 rounded-xl border bg-background px-4 py-2 text-sm font-medium text-foreground no-underline hover:bg-muted'
+          >
+            <Icon name='lucide:file-text' class='size-4' aria-hidden='true' />
+            Buka Resume PDF
+          </a>
+        </div>
+      </object>
+    </section>
+
+    <section class='rounded-2xl border bg-background/60 p-5 text-sm text-muted-foreground'>
+      <div class='flex flex-wrap items-center justify-between gap-3 border-b pb-3'>
+        <h2 class='text-base font-semibold text-foreground'>Ringkasan cepat</h2>
+        <div class='flex flex-wrap items-center gap-3 text-xs'>
+          <a href='mailto:giyaibo@outlook.com' class='hover:text-foreground'>giyaibo@outlook.com</a>
+          <span aria-hidden='true'>·</span>
+          <a
+            href='https://www.linkedin.com/in/yose-marthin-giyay'
+            target='_blank'
+            rel='noopener noreferrer'
+            class='hover:text-foreground'>LinkedIn ↗</a
+          >
+          <span aria-hidden='true'>·</span>
+          <a
+            href='https://github.com/yohn-maistre'
+            target='_blank'
+            rel='noopener noreferrer'
+            class='hover:text-foreground'>GitHub ↗</a
+          >
+        </div>
+      </div>
+      <div class='mt-4 grid gap-4 sm:grid-cols-2'>
+        <div>
+          <h3 class='font-medium text-foreground'>Pengalaman terbaru</h3>
+          <ul class='mt-1.5 list-disc space-y-1 pl-4'>
+            <li><strong class='text-foreground'>AI Engineer</strong>, PT Fata Organa Solusi (Jun 2026 – Sekarang)</li>
+            <li><strong class='text-foreground'>AI Engineer</strong>, PT Gemilang Satria Perkasa (Mar – Mei 2026)</li>
+            <li><strong class='text-foreground'>AI/ML Engineer</strong>, NucleusBI (Des 2025 – Mar 2026)</li>
+            <li><strong class='text-foreground'>Pendiri</strong>, praktik riset AI terapan Abstraksi, Papua (2023 – Sekarang)</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class='font-medium text-foreground'>Pendidikan &amp; ketersediaan</h3>
+          <ul class='mt-1.5 list-disc space-y-1 pl-4'>
+            <li>BS Computer Science, University of the People (estimasi Jun 2027)</li>
+            <li>Studi Fisika &amp; Matematika Komputasi, Michigan State University (2016 – 2020)</li>
+            <li>Terbuka untuk posisi AI/ML Engineer, kontrak, dan kolaborasi (hybrid Jakarta atau remote)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</PageLayout>

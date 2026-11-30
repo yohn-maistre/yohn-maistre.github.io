@@ -1,21 +1,16 @@
 ---
 import { Image } from 'astro:assets'
-
-import { Button, Collapse, Icon } from '@yohn-maistre/astro-pure-fork/user'
+import { Collapse } from '@yohn-maistre/astro-pure-fork/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
-import KeyIcon from '@/assets/icons/key.svg'
 
 const headings = [
-  { depth: 2, slug: 'agentic-ai-systems', text: '🤖 Agentic AI Systems' },
-  { depth: 3, slug: 'multi-agent-workspaces', text: '👥 Multi-Agent Workspaces' },
-  { depth: 3, slug: 'voice-ai', text: '🗣️ Voice AI' },
-  { depth: 3, slug: 'defense-intelligence', text: '⚔️ Defense & Intelligence' },
-  { depth: 2, slug: 'generative-ai-data-assistants', text: '🔮 Generative AI & Data Assistants' },
-  { depth: 2, slug: 'machine-learning-signal-processing', text: '🧪 Machine Learning & Signal Processing' },
-  { depth: 2, slug: 'frontend-web-engineering', text: '🎨 Frontend & Web Engineering' },
-  { depth: 2, slug: 'systems-algorithms-legacy', text: '👾 Systems, Algorithms & Legacy' },
-  { depth: 2, slug: 'gpg-signature', text: 'GPG Signature' }
+  { depth: 2, slug: 'community-civic-platforms', text: 'Platform Komunitas & Sipil' },
+  { depth: 2, slug: 'agentic-ai-systems', text: 'Sistem Agentik & Ruang Kerja AI' },
+  { depth: 2, slug: 'intelligence-operations', text: 'Intelijen & Operasi' },
+  { depth: 2, slug: 'machine-learning-data', text: 'Machine Learning & Data' },
+  { depth: 2, slug: 'web-open-source', text: 'Web & Sumber Terbuka' },
+  { depth: 2, slug: 'legacy', text: 'Sistem, Algoritma & Arsip Lama' }
 ]
 ---
 
@@ -24,185 +19,245 @@ const headings = [
   <p>
     <Image
       src='https://ghchart.rshah.org/yohn-maistre'
-      alt='github activities'
+      alt='Grafik kontribusi GitHub untuk yohn-maistre'
       inferSize
       loading='lazy'
     />
   </p>
   <p>
-    Jika Anda merasa kolaborasi dalam suatu proyek akan berguna atau menarik, jangan ragu untuk menghubungi saya untuk berdiskusi.
+    Membangun di persimpangan infrastruktur AI agentik, platform pengetahuan komunitas, data publik,
+    dan machine learning klasik. Untuk kolaborasi atau peluang kerja, silakan lihat{' '}
+    <a href='/id/resume'>resume</a> atau hubungi{' '}
+    <a href='mailto:giyaibo@outlook.com'>giyaibo@outlook.com</a>.
   </p>
 
-  <h2 id='agentic-ai-systems'>🤖 Agentic AI Systems</h2>
-
-  <h3 id='multi-agent-workspaces'>👥 Multi-Agent Workspaces</h3>
+  <h2 id='community-civic-platforms'>Platform Komunitas &amp; Sipil</h2>
   <ProjectSection
     projects={[
       {
-        name: '📝 Aksara',
+        name: 'ETNOS',
         description: `
-          <strong class="text-foreground block mb-1">Workspace multi-agen otonom dengan runtime terisolasi untuk eksekusi tugas otomatis.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Next.js, FastAPI, Python, Daytona Sandbox, tldraw, Supabase, RabbitMQ, Zep/Graphiti</span>
-          <p class="text-sm">Platform agen AI untuk mengorkestrasi asisten spesifik dalam mengeksekusi riset, pemrosesan dokumen, dan analisis data. Setiap agen berjalan di dalam container Linux Daytona terisolasi, menggunakan Playwright untuk otomatisasi browser, Tavily untuk pencarian informasi, dan RabbitMQ untuk antrean tugas asinkron.</p>
+          <strong class="text-foreground block mb-1">Platform pengetahuan komunitas sumber terbuka untuk Tanah Papua di atas AT Protocol.</strong>
+          <span class="block text-xs text-primary mb-2">TypeScript, Svelte 5, Cloudflare Workers, SQLite Durable Objects, ATProto PDS, E2EE (MLS), MapLibre GL</span>
+          <p class="text-sm">Mengubah percakapan harian, catatan suara, foto, dan tangkapan 3D menjadi Kamus, Ensiklopedia, Lembaga, dan Situs yang diperiksa bersama komunitas — didampingi pustakawan AI yang selalu melalui tinjauan manusia.</p>
         `,
-        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/aksara' }]
+        links: [
+          { type: 'site', href: 'https://etnos.space' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/etnos' }
+        ]
+      },
+      {
+        name: 'Detak Detik',
+        description: `
+          <strong class="text-foreground block mb-1">Surat kabar transparansi publik harian Indonesia berbasis data terbuka.</strong>
+          <span class="block text-xs text-primary mb-2">Astro 7, Svelte 5, MapLibre GL, D3, Cloudflare Workers, PydanticAI, LiteLLM</span>
+          <p class="text-sm">Memantau anggaran, pengadaan, harga pangan, peradilan, dan deforestasi dari data publik Indonesia, diperbarui dua kali sehari oleh ruang redaksi multi-agen dan didampingi agen terminal berbasis sitasi.</p>
+        `,
+        links: [
+          { type: 'site', href: 'https://detak-detik.pages.dev' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/detak-detik' }
+        ]
+      },
+      {
+        name: 'West Papua Watch',
+        description: `
+          <strong class="text-foreground block mb-1">Portal dokumentasi investigatif dwibahasa, arsip sejarah, dan eksibisi publik.</strong>
+          <span class="block text-xs text-primary mb-2">Astro, React, Base UI, TypeScript, Cloudflare Pages &amp; R2</span>
+          <p class="text-sm">Memadukan berkas investigasi terstruktur, pameran sejarah interaktif, serta layanan tanya-jawab yang dibatasi ketat pada arsip terverifikasi.</p>
+        `,
+        links: [
+          { type: 'site', href: 'https://westpapua.watch' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/westpapua-watch' }
+        ]
       }
     ]}
   />
 
-  <h3 id='voice-ai'>🗣️ Voice AI</h3>
+  <h2 id='agentic-ai-systems'>Sistem Agentik &amp; Ruang Kerja AI</h2>
   <ProjectSection
     projects={[
       {
-        name: '🏛️ Philo Fight Club AI',
+        name: 'Aksara Core',
         description: `
-          <strong class="text-foreground block mb-1">Platform debat suara interaktif real-time dengan persona LLM.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: React, Tailwind CSS, Vapi (Voice API), Gemini</span>
-          <p class="text-sm">Platform interaktif suara menggunakan Vapi untuk memfasilitasi debat verbal langsung dengan persona filsuf sejarah yang diatur melalui instruksi khusus. Menggunakan aliran audio latensi rendah untuk percakapan tanpa jeda.</p>
+          <strong class="text-foreground block mb-1">Ruang kerja AI local-first dan runtime institusional berdaulat untuk individu dan tim.</strong>
+          <span class="block text-xs text-primary mb-2">Rust, SQLite, Mastra, React 19, Tauri 2, LongMemory, MCP</span>
+          <p class="text-sm">Runtime agen tangguh dengan LongMemory tertanam, ruang baca interaktif, gerbang MCP terlingkup, dan aplikasi desktop Tauri. Penerus dari pilot Aksara sebelumnya di lingkungan UMKM Kabupaten Jayapura pada 2025.</p>
+        `,
+        links: [
+          { type: 'site', href: 'https://aksara-core-preview.pages.dev' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/aksara-core' }
+        ]
+      },
+      {
+        name: 'Klerk',
+        description: `
+          <strong class="text-foreground block mb-1">Memori operasi proyek berbasis sumber, relay terjemahan tim dwibahasa, dan asisten dokumen Drive.</strong>
+          <span class="block text-xs text-primary mb-2">Next.js 16, Flue, FastAPI, SQLite FTS5, LangGraph, PydanticAI, LanceDB, BGE-M3, ColBERT</span>
+          <p class="text-sm">Menggabungkan graf memori proyek sadar-waktu, ruang perencanaan, dan relay dwibahasa Slack/Mattermost bersama asisten dokumen Google Drive berlisensi MIT dengan pencarian hibrida BGE-M3 + BM25 + ColBERT dan sitasi ketat (247 pengujian).</p>
+        `,
+        links: [
+          { type: 'github', href: 'https://github.com/yohn-maistre/klerk' },
+          { type: 'doc', href: 'https://github.com/yohn-maistre/document-intelligence-assistant' }
+        ]
+      },
+      {
+        name: 'NonaFiksi',
+        description: `
+          <strong class="text-foreground block mb-1">Penerbit cerita wawancara AI yang mengubah kisah hidup menjadi rumah pixel-RPG interaktif.</strong>
+          <span class="block text-xs text-primary mb-2">Engine 2D Vanilla JS, Cloudflare Workers, Durable Objects, D1</span>
+          <p class="text-sm">Pengalaman interaktif tempat Nona Aksara mewawancarai pengunjung lalu menyusun kartu karakter pixel-RPG, rumah pribadi, dan lingkungan jalanan yang dapat dijelajahi.</p>
+        `,
+        links: [
+          { type: 'site', href: 'https://nonafiksi.pages.dev' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/nonafiksi' }
+        ]
+      },
+      {
+        name: 'Philo Fight Club AI',
+        description: `
+          <strong class="text-foreground block mb-1">Platform debat suara real-time bersama persona filsuf sejarah.</strong>
+          <span class="block text-xs text-primary mb-2">React, Tailwind CSS, Vapi, Gemini</span>
+          <p class="text-sm">Platform suara latensi rendah untuk berdebat langsung secara lisan dengan berbagai pemikir filsafat klasik.</p>
         `,
         links: [{ type: 'github', href: 'https://github.com/yohn-maistre/philo-fight-club-ai' }]
       }
     ]}
   />
 
-  <h3 id='defense-intelligence'>⚔️ Defense & Intelligence</h3>
+  <h2 id='intelligence-operations'>Intelijen &amp; Operasi</h2>
   <ProjectSection
     projects={[
       {
-        name: '🦅 Project Cartensz',
+        name: 'Project Cartensz',
         description: `
-          <strong class="text-foreground block mb-1">Pipeline triage intelijen ancaman 5 tahap menggunakan klasifikasi lokal dan sintesis LLM.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Python, SetFit (NusaBERT), Gemini Flash, DuckDB, Qwen-ASR, FastAPI, Streamlit</span>
-          <p class="text-sm">Sistem analisis ancaman taktis untuk menyaring feed RSS, Reddit, dan YouTube. Menggunakan model klasifikasi SetFit (NusaBERT) lokal dengan kecepatan 2.500 teks/detik pada CPU untuk menyaring konten aman, lalu meneruskan teks berisiko tinggi ke Gemini Flash untuk penyusunan laporan ringkas.</p>
+          <strong class="text-foreground block mb-1">Pipeline triage intelijen ancaman lima tahap berbasis klasifikasi lokal dan sintesis LLM.</strong>
+          <span class="block text-xs text-primary mb-2">Python, SetFit (NusaBERT), Gemini Flash, DuckDB, Qwen-ASR, FastAPI, Streamlit</span>
+          <p class="text-sm">Menyerap feed RSS, Reddit, dan YouTube, menyaring dokumen aman secara lokal hingga 2.500 teks/detik di CPU dengan SetFit (NusaBERT), lalu merangkum sinyal berisiko tinggi menjadi laporan terstruktur.</p>
         `,
         links: [{ type: 'github', href: 'https://github.com/yohn-maistre/project-cartensz' }]
       },
       {
-        name: '🛡️ ATLAS Multi-Agent Threat Intel',
+        name: 'ATLAS Multi-Agent Threat Intel',
         description: `
-          <strong class="text-foreground block mb-1">Koordinator intelijen multi-agen untuk pelacakan ancaman dan operasi keamanan taktis.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: LangGraph, LiveKit, Neo4j, DuckDB, NeMo Guardrails, FastAPI</span>
-          <p class="text-sm">Sistem orkestrasi intelijen yang mengoordinasikan 7 agen AI spesialis menggunakan LangGraph. Melacak hubungan aktor dan vektor narasi di dalam database graf Neo4j, menggunakan LiveKit untuk komunikasi real-time, dan NeMo Guardrails untuk kepatuhan keamanan data.</p>
+          <strong class="text-foreground block mb-1">Koordinator intelijen multi-agen berbasis suara untuk deteksi ancaman taktis.</strong>
+          <span class="block text-xs text-primary mb-2">LangGraph, LiveKit, Neo4j, DuckDB, Redis, NeMo Guardrails, FastAPI</span>
+          <p class="text-sm">Mengoordinasikan tujuh agen spesialis di atas graf pengetahuan Neo4j dengan checkpoint PostgreSQL, antarmuka suara LiveKit, gerbang persetujuan manusia, dan NeMo Guardrails.</p>
         `,
         links: [{ type: 'github', href: 'https://github.com/yohn-maistre/atlas-multi-agent-threat-intel' }]
       }
     ]}
   />
 
-  <h2 id='generative-ai-data-assistants'>🔮 Generative AI & Data Assistants</h2>
+  <h2 id='machine-learning-data'>Machine Learning &amp; Data</h2>
   <ProjectSection
     projects={[
       {
-        name: '📊 BPS Papua Chat',
+        name: 'CareCompass Triage',
         description: `
-          <strong class="text-foreground block mb-1">Antarmuka bahasa alami berbasis Streamlit untuk query dan visualisasi data statistik provinsi.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Streamlit, Python, Pandas, OpenAI/Gemini, Plotly</span>
-          <p class="text-sm">Antarmuka bahasa alami untuk kumpulan data sensus resmi dari BPS Papua. Membaca pertanyaan pengguna, memetakan ke file Excel/CSV lokal, melakukan agregasi data via Pandas, dan menampilkan visualisasi grafik interaktif Plotly.</p>
-        `,
-        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/bps-data-vis-chat' }]
-      },
-      {
-        name: '🏙️ Detak Detik Jayapura',
-        description: `
-          <strong class="text-foreground block mb-1">Dasbor warga dan portal informasi layanan publik kota Jayapura.</strong> *(legacy, merged with ETNOS)*
-          <span class="block text-xs text-primary mb-2">Technologies: React, Vite, TypeScript, shadcn/ui, Tailwind CSS</span>
-          <p class="text-sm">Platform pelayanan publik yang mengintegrasikan berita lokal, laporan warga, dan panduan administratif Jayapura. Dirancang untuk digitalisasi akses layanan publik dengan bantuan asisten percakapan lokal.</p>
-        `,
-        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/detak-detik-jpr' }]
-      }
-    ]}
-  />
-
-  <h2 id='machine-learning-signal-processing'>🧪 Machine Learning & Signal Processing</h2>
-  <ProjectSection
-    projects={[
-      {
-        name: '🩺 CareCompass Triage',
-        description: `
-          <strong class="text-foreground block mb-1">Klasifikasi triase klinik menggunakan model Multi-Task Hierarchical Attention Network (MT-HAN).</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: PyTorch, FastAPI, Streamlit, Docker, Multi-Task Hierarchical Attention (MT-HAN)</span>
-          <p class="text-sm">Model triase klinik menggunakan arsitektur deep learning Hierarchical Attention Network berbasis PyTorch. Dilatih langsung dari dialog medis, model ini mencapai akurasi rute 95%, mendeteksi kebutuhan pasien, dan mengukur ketidakpastian Bayesian via Monte Carlo Dropout.</p>
+          <strong class="text-foreground block mb-1">Multi-Task Hierarchical Attention Network (MT-HAN) untuk triase spesialisasi klinik.</strong>
+          <span class="block text-xs text-primary mb-2">PyTorch, ONNX Runtime, FastAPI, Streamlit, Docker</span>
+          <p class="text-sm">Model MT-HAN kustom 619 ribu parameter yang dilatih dari nol pada dialog klinis OSCE — mencapai akurasi validasi silang 5-fold 93,3% ± 2,3% (95,1% validasi), mendeteksi kebutuhan psikososial tersembunyi, dan mengukur ketidakpastian Bayesian via Monte Carlo Dropout.</p>
         `,
         links: [{ type: 'github', href: 'https://github.com/yohn-maistre/carecompass-clinical-triage' }]
       },
       {
-        name: '🫁 Respiratory Diseases Classifier',
+        name: 'BPS Papua Chat',
         description: `
-          <strong class="text-foreground block mb-1">Klasifikasi sinyal akustik untuk identifikasi penyakit pernapasan.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Streamlit, Librosa, Python, Scikit-learn</span>
-          <p class="text-sm">Aplikasi web untuk mengekstrak fitur akustik (mel-spectrogram, chroma, MFCC) dari rekaman suara pernapasan (.wav) menggunakan Librosa, lalu mengklasifikasikannya dengan model Scikit-learn untuk deteksi kondisi pernapasan.</p>
+          <strong class="text-foreground block mb-1">Asisten bahasa alami untuk kueri dan visualisasi data statistik resmi BPS Papua.</strong>
+          <span class="block text-xs text-primary mb-2">Python, Streamlit, Pandas, Plotly, OpenAI / Gemini</span>
+          <p class="text-sm">Memetakan pertanyaan bahasa alami ke tabel sensus provinsi, menjalankan agregasi Pandas, dan menampilkan grafik interaktif Plotly.</p>
+        `,
+        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/bps-data-vis-chat' }]
+      },
+      {
+        name: 'Respiratory Diseases Classifier',
+        description: `
+          <strong class="text-foreground block mb-1">Klasifikasi sinyal akustik untuk identifikasi kondisi pernapasan.</strong>
+          <span class="block text-xs text-primary mb-2">Python, Librosa, scikit-learn, Streamlit</span>
+          <p class="text-sm">Mengekstrak fitur akustik mel-spectrogram, chroma, dan MFCC dari rekaman suara napas (.wav) untuk mendeteksi kondisi paru.</p>
         `,
         links: [{ type: 'github', href: 'https://github.com/yohn-maistre/respiratory-diseases-classifier' }]
       }
     ]}
   />
 
-  <h2 id='frontend-web-engineering'>🎨 Frontend & Web Engineering</h2>
+  <h2 id='web-open-source'>Web &amp; Sumber Terbuka</h2>
   <ProjectSection
     projects={[
       {
-        name: '🌐 Honai Metro',
+        name: 'yose.is-a.dev',
         description: `
-          <strong class="text-foreground block mb-1">Client Fediverse terdesentralisasi berbasis Svelte untuk jejaring komunitas.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Svelte, Photon framework, Lemmy API, pyfedi</span>
-          <p class="text-sm">Client Svelte ringan dengan kustomisasi gaya untuk mengakses jaringan server Lemmy dan Fediverse di Papua. Difork dari Photon dan terintegrasi dengan pyfedi untuk koneksi langsung ke node terdesentralisasi.</p>
+          <strong class="text-foreground block mb-1">Portofolio dwibahasa, kebun pikiran, pustaka film &amp; buku, serta pendamping suara langsung.</strong>
+          <span class="block text-xs text-primary mb-2">Astro 5, React 19, UnoCSS, Three.js, Gemini 3.8 Live, Cloudflare Workers</span>
+          <p class="text-sm">Situs statis dwibahasa di GitHub Pages dengan dasbor bento langsung, model 3D tiang rumah Iatmul, rak kurasi 240+ film dan buku, serta Aksara di atas Gemini 3.8 Live.</p>
         `,
-        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/honai-metro' }]
+        links: [
+          { type: 'site', href: 'https://yose.is-a.dev' },
+          { type: 'github', href: 'https://github.com/yohn-maistre/yohn-maistre.github.io' }
+        ]
       },
       {
-        name: '🌿 yohn-maistre.github.io',
+        name: 'Honai Metro',
         description: `
-          <strong class="text-foreground block mb-1">Portofolio personal dan kebun pikiran dwibahasa yang dibangun dengan Astro.</strong>
-          <span class="block text-xs text-primary mb-2">Technologies: Astro, TypeScript, Tailwind CSS, Markdown/MDX</span>
-          <p class="text-sm">Mesin di balik portofolio ini, mengintegrasikan loader konten dwibahasa otomatis (i18n), navigasi sidebar dinamis untuk kategori mendalam, dan optimasi performa rendering pada perangkat seluler.</p>
+          <strong class="text-foreground block mb-1">Klien Fediverse berbasis Svelte untuk jejaring komunitas Papua.</strong>
+          <span class="block text-xs text-primary mb-2">Svelte, Photon, Lemmy API, pyfedi</span>
+          <p class="text-sm">Klien Svelte ringan hasil fork Photon yang dipadukan dengan pyfedi untuk jaringan Lemmy dan Fediverse.</p>
         `,
-        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/yohn-maistre.github.io' }]
+        links: [{ type: 'github', href: 'https://github.com/yohn-maistre/honai-metro' }]
       }
     ]}
   />
 
-  <Collapse title='👾 Systems, Algorithms & Legacy'>
+  <h2 id='legacy'>Sistem, Algoritma &amp; Arsip Lama</h2>
+  <Collapse title='Karya terdahulu, eksperimen & arsip'>
     <ProjectSection
       projects={[
         {
-          name: '⚙️ CyjonOS',
+          name: 'Aksara (Pilot 2025)',
           description: `
-            <strong class="text-foreground block mb-1">Sistem operasi multi-tasking yang ditulis dengan Assembly 64-bit.</strong>
-            <span class="block text-xs text-primary mb-2">Technologies: Assembly x86_64, Custom Bootloaders, Low-Level Kernel</span>
-            <p class="text-sm">Sistem operasi edukatif untuk arsitektur x86_64 yang dibangun dari nol menggunakan bahasa assembly murni. Mengimplementasikan bootloader kustom, manajemen memori paging virtual, scheduler tugas, dan driver perangkat keras dasar.</p>
+            <strong class="text-foreground block mb-1">Versi awal ruang kerja multi-agen yang diuji coba di kantor UMKM Kabupaten Jayapura.</strong>
+            <span class="block text-xs text-primary mb-2">Next.js, FastAPI, Daytona Sandbox, PostgreSQL/pgvector, RabbitMQ, Zep/Graphiti</span>
+            <p class="text-sm">Komputer agen terisolasi dan perpustakaan dokumen bersama yang kemudian menjadi cikal bakal Aksara Core berbasis Rust/Tauri.</p>
+          `,
+          links: [{ type: 'github', href: 'https://github.com/yohn-maistre/aksara' }]
+        },
+        {
+          name: 'Detak Detik Jayapura (Arsip)',
+          description: `
+            <strong class="text-foreground block mb-1">Purwarupa portal layanan warga untuk Kota Jayapura.</strong>
+            <span class="block text-xs text-primary mb-2">React, Vite, TypeScript, shadcn/ui</span>
+            <p class="text-sm">Portal kota versi awal untuk berita lokal dan panduan layanan sebelum berkembang menjadi Detak Detik nasional dan ETNOS.</p>
+          `,
+          links: [{ type: 'github', href: 'https://github.com/yohn-maistre/detak-detik-jpr' }]
+        },
+        {
+          name: 'CyjonOS',
+          description: `
+            <strong class="text-foreground block mb-1">Sistem operasi edukatif multi-tasking dalam Assembly 64-bit.</strong>
+            <span class="block text-xs text-primary mb-2">Assembly x86_64, Bootloader Kustom, Paging &amp; Scheduler</span>
+            <p class="text-sm">Dibangun dari nol untuk arsitektur x86_64 lengkap dengan bootloader, paging memori virtual, scheduler tugas, dan driver dasar.</p>
           `,
           links: [{ type: 'github', href: 'https://github.com/yohn-maistre/CyjonOS' }]
         },
         {
-          name: 'forumanak-pb 👦👧',
+          name: 'forumanak-pb',
           description: `
-            <strong class="text-foreground block mb-1">Portal web edukatif untuk Forum Anak Papua Barat.</strong>
-            <span class="block text-xs text-primary mb-2">Technologies: HTML, CSS, JavaScript, Bootstrap</span>
-            <p class="text-sm">Landing page responsif dan pusat informasi untuk memperkuat kehadiran digital dan menyuarakan aspirasi anak-anak di Papua Barat.</p>
+            <strong class="text-foreground block mb-1">Portal web untuk Forum Anak Papua Barat.</strong>
+            <span class="block text-xs text-primary mb-2">HTML, CSS, JavaScript, Bootstrap</span>
+            <p class="text-sm">Portal responsif dan pusat informasi untuk menyuarakan aspirasi anak-anak di Papua Barat.</p>
           `,
           links: [{ type: 'github', href: 'https://github.com/yohn-maistre/forumanak-pb' }]
         },
         {
-          name: 'google-foobar-challenge 🍬',
+          name: 'google-foobar-challenge',
           description: `
-            <strong class="text-foreground block mb-1">Solusi algoritma untuk tantangan rekrutmen rahasia Google Foobar.</strong>
-            <span class="block text-xs text-primary mb-2">Technologies: Python, Graph Algorithms, Dynamic Programming, Math</span>
-            <p class="text-sm">Repositori berisi solusi algoritma dalam bahasa Python untuk memecahkan tantangan jaringan aliran, rantai Markov, dan pemrograman dinamis dari Google Foobar.</p>
+            <strong class="text-foreground block mb-1">Solusi algoritma untuk tantangan Google Foobar (level 1–4).</strong>
+            <span class="block text-xs text-primary mb-2">Python, Teori Graf, Pemrograman Dinamis, Rantai Markov</span>
+            <p class="text-sm">Kumpulan solusi Python untuk persoalan aliran jaringan, rantai Markov, dan pemrograman dinamis.</p>
           `,
           links: [{ type: 'github', href: 'https://github.com/yohn-maistre/google-foobar-challenge' }]
         }
       ]}
     />
   </Collapse>
-
-  <!-- gpg signature -->
-  <h2 id='gpg-signature'>GPG Signature</h2>
-  <p>
-    Anda dapat memverifikasi keaslian file yang saya tandatangani dengan memeriksa signature GPG.
-    Kunci GPG saya adalah <code>114514</code>, dan Anda dapat menemukannya di server kunci opengpg
-    atau mengunduhnya dari sana.
-  </p>
-  <Button href='https://keys.openpgp.org/search?q=114514' title='Lihat kunci saya' target='_blank'>
-    <KeyIcon class='size-5' slot='before' />
-  </Button>
 </PageLayout>

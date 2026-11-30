@@ -1,148 +1,218 @@
 ---
-import { Button, Collapse, Spoiler, Timeline } from '@yohn-maistre/astro-pure-fork/user'
+import { Icon } from 'astro-icon/components'
+import { Collapse } from '@yohn-maistre/astro-pure-fork/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import Substats from '@/components/about/Substats.astro'
 import ToolSection from '@/components/about/ToolSection.astro'
 
 const headings = [
-  { depth: 2, slug: 'hobbies', text: 'Hobbies' },
-  { depth: 2, slug: 'tools', text: 'Tools' },
-  { depth: 2, slug: 'social-networks', text: 'Social Networks' },
+  { depth: 2, slug: 'stack', text: 'Stack' },
+  { depth: 2, slug: 'tools', text: 'Daily Tools' },
+  { depth: 2, slug: 'hobbies', text: 'Outside Work' },
+  { depth: 2, slug: 'social-networks', text: 'Elsewhere' },
   { depth: 2, slug: 'field-notes', text: 'Field Notes' },
-  { depth: 2, slug: 'about-blog', text: 'About Blog' }
+  { depth: 2, slug: 'about-site', text: 'About This Site' }
 ]
 ---
 
 <PageLayout title='About' {headings} comment>
-  <p>AI Engineer / Developer / Cultural Technologist</p>
-  <p>
-    I’m Yose, a software engineer focused on building autonomous agentic architectures and language processing systems. 
-    I have a history of working on tactical threat intelligence and multi-agent coordination pipelines for national security. 
-    Through <strong>Abstraksi</strong>, I also design decentralized open-data ecosystems, local language models, and community networks 
-    tailored for underrepresented languages and indigenous societies in Papua.
-  </p>
-  <p>
-    I view technology as a medium of translation, connecting data with humanity, language with context, and cultural heritage with computation.
+  <p class='text-sm font-medium tracking-wide text-muted-foreground'>
+    AI/ML Engineer · Agentic Systems · LLM &amp; Classical ML · Offline-First AI Infrastructure
   </p>
 
-  {/* hobbies */}
-  <h2 id='hobbies'>Hobbies</h2>
-  <ul>
-    <li>Collecting and curating independent films and building personal music playlists.</li>
-    <li>Writing music in FL Studio, playing guitar, and singing.</li>
-    <li>Tinkering with hardware, embedded systems, and building custom cyberdecks.</li>
-    <li>Reading books on technology history, philosophy of technology, and digital culture.</li>
-    <li>Journaling, writing poetry, swimming, meditation, and taking aimless road trips to clear my head.</li>
-    <li>Spending time with animals, and keeping the memory of my late dog Nero alive.</li>
-  </ul>
+  <p>
+    I’m Yose, an AI/ML engineer splitting time between Jakarta and Papua, Indonesia. I build
+    machine learning and LLM systems end to end — data pipelines, training and evaluation, hybrid
+    retrieval, multi-agent orchestration, and on-prem or cloud deployment — and I’ve shipped for
+    Indonesian government, European enterprise, and Japanese clients.
+  </p>
+  <p>
+    I care about systems that keep working over patchy connectivity, keep data where it belongs,
+    and leave final calls to people. Outside client work, I run <strong>Abstraksi</strong>, an
+    applied-AI research practice in Papua building community knowledge platforms like{' '}
+    <a href='https://etnos.space' target='_blank' rel='noopener noreferrer'>ETNOS</a> and language
+    tooling for under-resourced Papuan languages.
+  </p>
+  <p>
+    I started in physics and computational math before moving into software and AI, and I still see
+    technology as a medium of translation — connecting data with humanity, language with context,
+    and cultural heritage with computation.
+  </p>
 
-  {/* tools */}
-  <h2 id='tools'>Tools</h2>
-  <p>Software and development utilities I use for daily work:</p>
+  <div class='not-prose my-6 flex flex-wrap items-center gap-2.5'>
+    <a
+      href='/resume'
+      class='inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary no-underline transition hover:bg-primary/20'
+    >
+      <Icon name='lucide:file-text' class='size-4' aria-hidden='true' />
+      View Resume
+    </a>
+    <a
+      href='/resume.pdf'
+      download='Yose-Marthin-Giyay-Resume.pdf'
+      class='inline-flex items-center gap-2 rounded-xl border bg-background px-3.5 py-2 text-sm font-medium text-foreground no-underline transition hover:bg-muted'
+    >
+      <Icon name='lucide:download' class='size-4' aria-hidden='true' />
+      PDF
+    </a>
+    <a
+      href='mailto:giyaibo@outlook.com'
+      class='inline-flex items-center gap-2 rounded-xl border bg-background px-3.5 py-2 text-sm font-medium text-muted-foreground no-underline transition hover:bg-muted hover:text-foreground'
+    >
+      <Icon name='lucide:mail' class='size-4' aria-hidden='true' />
+      giyaibo@outlook.com
+    </a>
+  </div>
+
+  {/* Stack (synced with GitHub profile README) */}
+  <h2 id='stack'>Stack</h2>
+  <p>Core technologies I build and ship with across ML, agents, data, web, and infrastructure:</p>
+
+  <ToolSection
+    class='mb-4'
+    title='ML & Data'
+    columns={3}
+    tools={[
+      { name: 'Python', description: 'Primary ML & backend', href: 'https://www.python.org/', icon: import('@/assets/tools/python.svg?raw') },
+      { name: 'PyTorch', description: 'Deep learning & custom models', href: 'https://pytorch.org/', icon: import('@/assets/tools/pytorch.svg?raw') },
+      { name: 'TensorFlow', description: 'Training & deployment', href: 'https://www.tensorflow.org/', icon: import('@/assets/tools/tensorflow.svg?raw') },
+      { name: 'scikit-learn', description: 'Classical ML & pipelines', href: 'https://scikit-learn.org/', icon: import('@/assets/tools/scikitlearn.svg?raw') },
+      { name: 'pandas', description: 'Tabular data & EDA', href: 'https://pandas.pydata.org/', icon: import('@/assets/tools/pandas.svg?raw') },
+      { name: 'Hugging Face', description: 'Transformers & datasets', href: 'https://huggingface.co/', icon: import('@/assets/tools/huggingface.svg?raw') }
+    ]}
+  />
+
+  <ToolSection
+    class='mb-4'
+    title='LLMs & Agents'
+    columns={3}
+    tools={[
+      { name: 'LangGraph', description: 'Stateful agent orchestration', href: 'https://www.langchain.com/langgraph', icon: import('@/assets/tools/langgraph.svg?raw') },
+      { name: 'LangChain', description: 'Retrieval & chains', href: 'https://www.langchain.com/', icon: import('@/assets/tools/langchain.svg?raw') },
+      { name: 'PydanticAI', description: 'Structured agent outputs', href: 'https://ai.pydantic.dev/', icon: import('@/assets/tools/pydantic.svg?raw') },
+      { name: 'LiteLLM', description: 'Multi-provider gateway', href: 'https://www.litellm.ai/', icon: import('@/assets/tools/litellm.svg?raw') },
+      { name: 'MCP', description: 'Model Context Protocol', href: 'https://modelcontextprotocol.io/', icon: import('@/assets/tools/mcp.svg?raw') },
+      { name: 'vLLM', description: 'High-throughput serving', href: 'https://docs.vllm.ai/', icon: import('@/assets/tools/vllm.svg?raw') },
+      { name: 'Ollama', description: 'Local model runtime', href: 'https://ollama.com/', icon: import('@/assets/tools/ollama.svg?raw') },
+      { name: 'LiveKit', description: 'Real-time voice pipelines', href: 'https://livekit.io/', icon: import('@/assets/tools/livekit.svg?raw') }
+    ]}
+  />
+
+  <ToolSection
+    class='mb-4'
+    title='Data Stores'
+    columns={3}
+    tools={[
+      { name: 'PostgreSQL + pgvector', description: 'Relational & vector store', href: 'https://www.postgresql.org/', icon: import('@/assets/tools/postgresql.svg?raw') },
+      { name: 'Neo4j', description: 'Knowledge & memory graphs', href: 'https://neo4j.com/', icon: import('@/assets/tools/neo4j.svg?raw') },
+      { name: 'Redis', description: 'Streams & caching', href: 'https://redis.io/', icon: import('@/assets/tools/redis.svg?raw') },
+      { name: 'DuckDB', description: 'In-process analytics', href: 'https://duckdb.org/', icon: import('@/assets/tools/duckdb.svg?raw') },
+      { name: 'LanceDB', description: 'Embedded vector search', href: 'https://lancedb.com/', icon: import('@/assets/tools/lancedb.svg?raw') }
+    ]}
+  />
+
+  <ToolSection
+    class='mb-4'
+    title='Web & Systems'
+    columns={3}
+    tools={[
+      { name: 'TypeScript', description: 'Full-stack & workers', href: 'https://www.typescriptlang.org/', icon: import('@/assets/tools/typescript.svg?raw') },
+      { name: 'React', description: 'Interactive interfaces', href: 'https://react.dev/', icon: import('@/assets/tools/react.svg?raw') },
+      { name: 'Next.js', description: 'Web apps & workspaces', href: 'https://nextjs.org/', icon: import('@/assets/tools/nextjs.svg?raw') },
+      { name: 'Svelte', description: 'Fast community UIs', href: 'https://svelte.dev/', icon: import('@/assets/tools/svelte.svg?raw') },
+      { name: 'FastAPI', description: 'Async Python services', href: 'https://fastapi.tiangolo.com/', icon: import('@/assets/tools/fastapi.svg?raw') },
+      { name: 'Rust', description: 'Local-first kernels', href: 'https://www.rust-lang.org/', icon: import('@/assets/tools/rust.svg?raw') }
+    ]}
+  />
+
   <ToolSection
     class='mb-5'
-    title='Development & AI'
+    title='Infra & MLOps'
+    columns={3}
     tools={[
-      {
-        name: 'Neovim',
-        description: 'IDE / Terminal Text Editor',
-        href: 'https://neovim.io/',
-        icon: import('@/assets/tools/neovim.svg?raw')
-      },
-      {
-        name: 'VS Code',
-        description: 'IDE',
-        href: 'https://code.visualstudio.com/',
-        icon: import('@/assets/tools/vscode.svg?raw')
-      },
-      {
-        name: 'Claude Code & AI Agents',
-        description: 'Agentic Hacking & Coding Assistants',
-        href: 'https://github.com/features/copilot',
-        icon: import('@/assets/tools/chatgpt.svg?raw')
-      }
+      { name: 'Docker', description: 'Containers & self-hosting', href: 'https://www.docker.com/', icon: import('@/assets/tools/docker.svg?raw') },
+      { name: 'AWS', description: 'EC2, Bedrock & cloud', href: 'https://aws.amazon.com/', icon: import('@/assets/tools/aws.svg?raw') },
+      { name: 'Cloudflare', description: 'Workers, DO & Pages', href: 'https://workers.cloudflare.com/', icon: import('@/assets/tools/cloudflare.svg?raw') },
+      { name: 'Linux', description: 'Servers & daily driver', href: 'https://www.kernel.org/', icon: import('@/assets/tools/linux.svg?raw') },
+      { name: 'MLflow', description: 'Experiment tracking', href: 'https://mlflow.org/', icon: import('@/assets/tools/mlflow.svg?raw') },
+      { name: 'Weights & Biases', description: 'Training & eval runs', href: 'https://wandb.ai/', icon: import('@/assets/tools/wandb.svg?raw') },
+      { name: 'Raspberry Pi', description: 'Edge & local nodes', href: 'https://www.raspberrypi.com/', icon: import('@/assets/tools/raspberrypi.svg?raw') }
+    ]}
+  />
+
+  {/* Daily Tools */}
+  <h2 id='tools'>Daily Tools</h2>
+  <p>Editors, creative software, and utilities I reach for every day:</p>
+  <ToolSection
+    class='mb-4'
+    title='Development & Notes'
+    tools={[
+      { name: 'Neovim', description: 'Terminal text editor', href: 'https://neovim.io/', icon: import('@/assets/tools/neovim.svg?raw') },
+      { name: 'VS Code', description: 'IDE', href: 'https://code.visualstudio.com/', icon: import('@/assets/tools/vscode.svg?raw') },
+      { name: 'Claude Code', description: 'Agentic coding workflow', href: 'https://claude.ai/code', icon: import('@/assets/tools/claude.svg?raw') },
+      { name: 'Obsidian', description: 'Local-first markdown notes', href: 'https://obsidian.md/', icon: import('@/assets/tools/obsidian.svg?raw') },
+      { name: 'Zen Browser', description: 'Daily web browser', href: 'https://zen-browser.app/', icon: import('@/assets/tools/zenbrowser.svg?raw') },
+      { name: 'LibreOffice', description: 'Open-source document suite', href: 'https://www.libreoffice.org/', icon: import('@/assets/tools/libreoffice.svg?raw') }
     ]}
   />
   <ToolSection
     class='mb-5'
     title='Design & Media'
     tools={[
-      {
-        name: 'DaVinci Resolve & CapCut',
-        description: 'Video Editing & Color Grading',
-        href: 'https://www.blackmagicdesign.com/products/davinciresolve',
-        icon: import('@/assets/tools/premiere.svg?raw')
-      },
-      {
-        name: 'After Effects',
-        description: 'Motion Graphics & Compositing',
-        href: 'https://www.adobe.com/products/aftereffects',
-        icon: import('@/assets/tools/aftereffects.svg?raw')
-      },
-      {
-        name: 'GIMP & Canva',
-        description: 'Image Editing & Graphic Design',
-        href: 'https://www.gimp.org/',
-        icon: import('@/assets/tools/photoshop.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='Productivity & Notes'
-    tools={[
-      {
-        name: 'Zen Browser',
-        description: 'Web Browser',
-        href: 'https://www.zen-browser.app/',
-        icon: import('@/assets/tools/firefox.svg?raw')
-      },
-      {
-        name: 'Obsidian & Notion',
-        description: 'Markdown Notes & Knowledge Management',
-        href: 'https://obsidian.md/',
-        icon: import('@/assets/tools/notion.svg?raw')
-      },
-      {
-        name: 'LibreOffice',
-        description: 'Open Source Document Suite',
-        href: 'https://www.libreoffice.org/',
-        icon: import('@/assets/tools/typora.svg?raw')
-      }
+      { name: 'DaVinci Resolve', description: 'Video editing & color grading', href: 'https://www.blackmagicdesign.com/products/davinciresolve', icon: import('@/assets/tools/davinciresolve.svg?raw') },
+      { name: 'After Effects', description: 'Motion graphics & compositing', href: 'https://www.adobe.com/products/aftereffects', icon: import('@/assets/tools/aftereffects.svg?raw') },
+      { name: 'GIMP', description: 'Open-source image editing', href: 'https://www.gimp.org/', icon: import('@/assets/tools/gimp.svg?raw') }
     ]}
   />
 
-  {/* social-networks */}
-  <h2 id='social-networks'>Social Networks</h2>
+  {/* Hobbies */}
+  <h2 id='hobbies'>Outside Work</h2>
+  <ul>
+    <li>Curating cinema and long-running <a href='/media'>movie &amp; book lists</a>, plus building personal playlists.</li>
+    <li>Writing music in FL Studio, playing guitar, and singing.</li>
+    <li>Tinkering with embedded hardware, Raspberry Pi nodes, and custom cyberdecks.</li>
+    <li>Reading complexity science, history &amp; philosophy of technology, anthropology, and Russian fiction.</li>
+    <li>Journaling, poetry, swimming, meditation, and long aimless drives to clear my head.</li>
+    <li>Spending time with animals, and keeping the memory of my late dog Nero alive.</li>
+  </ul>
+
+  {/* Social */}
+  <h2 id='social-networks'>Elsewhere</h2>
   <p>
-    I share my work, experiments, and small cultural AI field notes across GitHub, Threads, and
-    Telegram. You’ll find project updates, discussions on ethical AI, and glimpses of life between
-    code and community.
+    Code, field notes, and occasional dispatches across GitHub, LinkedIn, Threads, Telegram, and
+    Steam. Open to AI/ML engineering roles, contract work, and research collaborations (hybrid in
+    Jakarta or remote).
   </p>
   <Substats
+    lang='en'
     stats={[
       {
         platform: 'GitHub',
         icon: 'github',
         link: 'https://github.com/yohn-maistre',
         text: 'followers',
+        handle: '@yohn-maistre',
         api: 'github/yohn-maistre'
+      },
+      {
+        platform: 'LinkedIn',
+        icon: 'linkedin',
+        color: '#0A66C2',
+        link: 'https://www.linkedin.com/in/yose-marthin-giyay',
+        handle: 'yose-marthin-giyay'
       },
       {
         platform: 'Threads',
         icon: 'threads',
-        color: '#000',
         link: 'https://www.threads.net/@yohn.maistre',
-        text: 'followers',
-        api: 'threads/yohn.maistre'
+        handle: '@yohn.maistre'
       },
       {
         platform: 'Telegram',
         icon: 'telegram',
         color: '#2ca5e0',
         link: 'https://t.me/abstraksi',
-        text: 'subscribers',
-        api: 'telegram/abstraksi'
+        handle: '@abstraksi'
       },
       {
         platform: 'Steam',
@@ -150,47 +220,41 @@ const headings = [
         color: '#50769d',
         link: 'https://steamcommunity.com/id/mediocrejose',
         text: 'games',
+        handle: 'mediocrejose',
         api: 'steamgames/76561199021278120'
       }
     ]}
   />
 
-  {/* field-notes */}
+  {/* Field Notes */}
   <h2 id='field-notes'>Field Notes</h2>
   <Collapse title='On "Sindrom Seremonial" & Pragmatic Tech'>
-    Many technology systems today are adopted merely as "ceremonies" or status symbols without solving the root problems. I believe in building software from first principles: focusing on tactical solutions that are efficient, power-saving, and truly solve real-world problems, rather than just following decorative architectural trends.
+    Too many technology systems get adopted as ceremonies or status symbols without solving the
+    root operational problem. I prefer building from first principles: software that stays resilient
+    on real hardware and patchy networks, cites its evidence, and leaves judgment calls with humans.
   </Collapse>
   <Collapse title='Why I Build for Underrepresented Communities'>
-    Papua holds more than 250 living languages — each with its own worldview. Many are at risk of
-    fading, and with them, entire epistemologies. My goal isn’t just to “save data,” but to <em>create digital spaces where these languages can live, evolve, and be heard again</em>.
+    Papua holds more than 250 living languages — each carrying its own worldview and epistemology.
+    The aim with Abstraksi and ETNOS isn’t merely to archive static datasets, but to build
+    community-owned digital spaces where these languages can live, evolve, and stay sovereign.
   </Collapse>
 
-  {/* about-blog */}
-  <h2 id='about-blog'>About Blog</h2>
-  <p>This site serves as my digital notebook — where code, anthropology, and philosophy meet.</p>
+  {/* About This Site */}
+  <h2 id='about-site'>About This Site</h2>
+  <p>This site is my digital notebook — where code, anthropology, philosophy, and cinema meet.</p>
   <ul>
-    <li>Domain: <a href='https://vercel.com/' target='_blank'>Vercel</a></li>
+    <li>Domain: <a href='https://is-a.dev/' target='_blank' rel='noopener noreferrer'>is-a.dev</a> (`yose.is-a.dev`)</li>
     <li>
-      Framework & Theme: <a href='https://astro.build/' target='_blank'>Astro</a> + <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'>Astro Theme Pure</a
-      >
+      Framework &amp; Theme: <a href='https://astro.build/' target='_blank' rel='noopener noreferrer'>Astro 5</a> + React 19 + UnoCSS + forked{' '}
+      <a href='https://github.com/cworld1/astro-theme-pure' target='_blank' rel='noopener noreferrer'>Astro Theme Pure</a>
     </li>
     <li>
-      Site hosting: <a href='https://vercel.com/' target='_blank'>Vercel</a>
+      Hosting &amp; CI/CD: <a href='https://pages.github.com/' target='_blank' rel='noopener noreferrer'>GitHub Pages</a> + GitHub Actions
     </li>
     <li>
-      CI/CD: <a href='https://vercel.com/workflow' target='_blank'>Vercel Workflow</a>
+      Voice Companion: Aksara on Gemini 3.8 Live +{' '}
+      <a href='https://workers.cloudflare.com/' target='_blank' rel='noopener noreferrer'>Cloudflare Workers</a>
     </li>
-    <li>Comment system: <a href='https://waline.js.org' target='_blank'>Waline</a></li>
-    <li>
-      Visits: <a href='https://supabase.com/' target='_blank'>Supabase</a> +
-      <a href='https://waline.js.org/' target='_blank'>Waline</a>
-    </li>
-    <li>
-      Other statistics: <a href='https://github.com/spencerwooo/substats' target='_blank'
-        >Substats</a
-      >
-    </li>
+    <li>Comments: <a href='https://waline.js.org/' target='_blank' rel='noopener noreferrer'>Waline</a></li>
   </ul>
 </PageLayout>

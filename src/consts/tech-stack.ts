@@ -1,20 +1,9 @@
 export const TECH_STACK = {
-  languages: ['Python', 'HTML', 'CSS', 'JS/TS', 'R', 'MATLAB'],
-  frontend: ['Next.js', 'TailwindCSS', 'UnoCSS', 'Astro.js', 'Svelte', 'Vite', 'Three.js'],
-  backend: ['Node.js', 'Bun', 'Django', 'Flask', 'REST', 'FastAPI'],
-  database: ['PostgreSQL', 'pgVector', 'FAISS', 'Chroma', 'Pinecone', 'Supabase', 'GraphQL'],
-  machineLearning: ['PyTorch'],
-  orchestration: [
-    'Google ADK',
-    'OpenAI Agent SDK',
-    'LangGraph',
-    'PyDantic',
-    'CrewAI',
-    'n8n',
-    'Weights & Biases',
-    'Comet'
-  ],
-  infrastructure: ['AWS', 'GCP', 'Vercel', 'Heroku']
+  mlData: ['Python', 'SQL', 'PyTorch', 'TensorFlow', 'scikit-learn', 'CatBoost', 'SetFit', 'pandas', 'Hugging Face', 'ONNX'],
+  llmsAgents: ['LangGraph', 'LangChain', 'PydanticAI', 'LiteLLM', 'MCP', 'vLLM', 'Ollama', 'LiveKit', 'RAGAS'],
+  dataStores: ['PostgreSQL + pgvector', 'Neo4j / Graphiti', 'Redis', 'DuckDB', 'LanceDB', 'SQLite'],
+  web: ['TypeScript', 'React', 'Next.js', 'Svelte 5', 'Astro', 'FastAPI', 'Rust', 'Tauri 2'],
+  infraMlops: ['Docker', 'AWS', 'Cloudflare Workers', 'Linux', 'MLflow', 'Weights & Biases', 'Raspberry Pi']
 } as const
 
 export type TechStack = typeof TECH_STACK

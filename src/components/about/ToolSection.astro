@@ -8,6 +8,7 @@ import { cn } from '@yohn-maistre/astro-pure-fork/utils'
 interface Props {
   class?: string
   title: string
+  columns?: 2 | 3
   tools: {
     name: string
     description: string
@@ -17,7 +18,7 @@ interface Props {
   }[]
 }
 
-const { class: className, title, tools, ...props } = Astro.props
+const { class: className, title, columns = 2, tools, ...props } = Astro.props
 
 function isImageMetadata(obj: unknown): obj is ImageMetadata {
   return typeof obj === 'object' && obj !== null && 'src' in obj
@@ -25,11 +26,16 @@ function isImageMetadata(obj: unknown): obj is ImageMetadata {
 ---
 
 <div
-  class={cn('not-prose flex flex-col rounded-xl border py-3 px-3 gap-y-3 sm:gap-y-4', className)}
+  class={cn('not-prose flex flex-col rounded-xl border py-3 px-3 gap-y-3 sm:gap-y-3.5', className)}
   {...props}
 >
-  <div class='m-0 px-2 text-lg font-medium'>{title}</div>
-  <div class='grid grid-cols-1 gap-x-2 gap-y-2 sm:grid-cols-2'>
+  <div class='m-0 px-2 text-base font-semibold tracking-tight text-foreground'>{title}</div>
+  <div
+    class={cn(
+      'grid grid-cols-1 gap-x-2 gap-y-1.5 sm:grid-cols-2',
+      columns === 3 && 'lg:grid-cols-3'
+    )}
+  >
     {
       tools.map((tool) => (
         <a
@@ -37,23 +43,24 @@ function isImageMetadata(obj: unknown): obj is ImageMetadata {
           href={tool.href}
           id={tool.name}
           target='_blank'
+          rel='noopener noreferrer'
         >
-          <div class='flex items-center gap-x-3 rounded-lg border border-transparent px-1.5 py-1 transition-colors hover:border-border hover:bg-muted'>
+          <div class='flex items-center gap-x-3 rounded-lg border border-transparent px-2 py-1.5 transition-colors hover:border-border hover:bg-muted/70'>
             {tool.darkIcon ? (
               <>
                 {isImageMetadata(tool.icon) ? (
-                  <div class='size-10 rounded-lg bg-primary-foreground p-2 dark:hidden'>
+                  <div class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2 dark:hidden'>
                     <Image src={tool.icon} alt={tool.name} class='h-full w-full object-contain' />
                   </div>
                 ) : (
                   <Svg
                     src={tool.icon}
-                    class='size-10 rounded-lg bg-primary-foreground fill-foreground p-2 dark:hidden'
+                    class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2 text-foreground dark:hidden'
                   />
                 )}
 
                 {isImageMetadata(tool.darkIcon) ? (
-                  <div class='size-10 rounded-lg bg-primary-foreground p-2 hidden dark:block'>
+                  <div class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2 hidden dark:block'>
                     <Image
                       src={tool.darkIcon}
                       alt={tool.name}
@@ -63,27 +70,27 @@ function isImageMetadata(obj: unknown): obj is ImageMetadata {
                 ) : (
                   <Svg
                     src={tool.darkIcon}
-                    class='size-10 rounded-lg bg-primary-foreground fill-foreground p-2 hidden dark:block'
+                    class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2 text-foreground hidden dark:block'
                   />
                 )}
               </>
             ) : (
               <>
                 {isImageMetadata(tool.icon) ? (
-                  <div class='size-10 rounded-lg bg-primary-foreground p-2'>
+                  <div class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2'>
                     <Image src={tool.icon} alt={tool.name} class='h-full w-full object-contain' />
                   </div>
                 ) : (
                   <Svg
                     src={tool.icon}
-                    class='size-10 rounded-lg bg-primary-foreground fill-foreground p-2'
+                    class='size-9 shrink-0 rounded-lg border border-border/40 bg-secondary/50 p-2 text-foreground'
                   />
                 )}
               </>
             )}
-            <div class='z-20 flex flex-col'>
-              <div class='font-medium text-foreground'>{tool.name}</div>
-              <div class='font-normal'>{tool.description}</div>
+            <div class='z-20 flex min-w-0 flex-col'>
+              <div class='truncate font-medium text-foreground'>{tool.name}</div>
+              <div class='truncate text-xs text-muted-foreground'>{tool.description}</div>
             </div>
           </div>
         </a>

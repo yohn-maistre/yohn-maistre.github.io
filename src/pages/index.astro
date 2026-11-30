@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { Icon as AstroIcon } from 'astro-icon/components'
 import { getLangFromUrl, useTranslations } from '@/lib/i18n'
 import { PostPreview } from '@yohn-maistre/astro-pure-fork/components/pages'
 import { getLocalePreferredCollection, sortMDByDate } from '@yohn-maistre/astro-pure-fork/server'
@@ -18,19 +19,9 @@ import config from '../site.config'
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 
-const {
-  languages,
-  frontend,
-  backend,
-  database,
-  machineLearning,
-  orchestration,
-  infrastructure
-} = TECH_STACK
+const { mlData, llmsAgents, dataStores, web, infraMlops } = TECH_STACK
 
 const MAX_POSTS = 4
-// Default locale is 'en' (prefixDefaultLocale: false), so currentLocale is
-// undefined here. Explicit cast keeps the locale-required signature happy.
 const allPosts = await getLocalePreferredCollection('en')
 const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
 ---
@@ -53,30 +44,36 @@ const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
           <Label title={t('home.location')}>
             <Icon name='location' class='size-5' slot='icon' />
           </Label>
-          <!-- <Label title='GitHub' as='a' href='https://github.com/yohn-maistre' target='_blank'>
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label> -->
           <div class='flex items-center gap-x-2'>
-            <!-- <Icon name='clock' class='size-5' /> -->
             <Clock client:visible />
           </div>
         </div>
       </div>
 
-      {/* Link to Abstraksl Website */}
-      <a
-        href='https://abstraksi.io'
-        target='_blank'
-        class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
-      >
-        <span class='relative flex items-center justify-center'>
-          <span
-            class='absolute size-2 animate-ping rounded-full border border-red-400 bg-red-400 opacity-75'
-          ></span>
-          <span class='size-2 rounded-full bg-red-400'></span>
-        </span>
-        <p class='font-medium text-muted-foreground'>/Abs•trak•si/</p>
-      </a>
+      {/* Quiet quick links: Abstraksi / ETNOS live platform + Resume viewer */}
+      <div class='flex flex-wrap items-center justify-center gap-2.5'>
+        <a
+          href='https://etnos.space'
+          target='_blank'
+          rel='noopener noreferrer'
+          class='flex flex-row items-center gap-x-2.5 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-all hover:border-foreground/25 hover:shadow-md'
+        >
+          <span class='relative flex items-center justify-center'>
+            <span
+              class='absolute size-2 animate-ping rounded-full border border-emerald-400 bg-emerald-400 opacity-75'
+            ></span>
+            <span class='size-2 rounded-full bg-emerald-500'></span>
+          </span>
+          <span class='font-medium text-muted-foreground'>/Abs•trak•si/ · etnos.space</span>
+        </a>
+        <a
+          href='/resume'
+          class='flex flex-row items-center gap-x-2 rounded-full border bg-background/80 px-3.5 py-2 text-sm text-muted-foreground shadow-sm transition-all hover:border-foreground/25 hover:text-foreground hover:shadow-md'
+        >
+          <AstroIcon name='lucide:file-text' class='size-4' aria-hidden='true' />
+          <span class='font-medium'>{t('home.resume')}</span>
+        </a>
+      </div>
     </section>
     <div id='bento' class='animate mb-20 flex flex-col gap-y-10'>
       <BentoGrid />
@@ -84,13 +81,11 @@ const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
 
     <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
       <Section title={t('home.stack')}>
-        <SkillLayout title={t('home.stack.languages')} skills={languages} />
-        <SkillLayout title={t('home.stack.frontend')} skills={frontend} />
-        <SkillLayout title={t('home.stack.backend')} skills={backend} />
-        <SkillLayout title={t('home.stack.database')} skills={database} />
-        <SkillLayout title={t('home.stack.ml_framework')} skills={machineLearning} />
-        <SkillLayout title={t('home.stack.orchestration')} skills={orchestration} />
-        <SkillLayout title={t('home.stack.infrastructure')} skills={infrastructure} />
+        <SkillLayout title={t('home.stack.ml_data')} skills={[...mlData]} />
+        <SkillLayout title={t('home.stack.llms_agents')} skills={[...llmsAgents]} />
+        <SkillLayout title={t('home.stack.data_stores')} skills={[...dataStores]} />
+        <SkillLayout title={t('home.stack.web')} skills={[...web]} />
+        <SkillLayout title={t('home.stack.infra_mlops')} skills={[...infraMlops]} />
       </Section>
 
       {
