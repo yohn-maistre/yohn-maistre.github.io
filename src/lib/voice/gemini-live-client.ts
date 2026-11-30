@@ -17,6 +17,8 @@ const LIVE_WS_BASE =
 
 const INPUT_SAMPLE_RATE = 16000
 const OUTPUT_SAMPLE_RATE = 24000
+/** Tiny initial jitter lead-in (seconds) so the first syllable never clips on cold playback. */
+const INITIAL_PLAYBACK_LEAD_S = 0.08
 
 export type AgentState =
   | 'idle'
@@ -46,11 +48,15 @@ export interface GeminiLiveClientOpts {
   onState: (s: AgentState) => void
   onPlaybackTrack?: (track: MediaStreamTrack | undefined) => void
   onError?: (e: AgentError) => void
-  /** UI locale at session start. Defaults to 'id' to match the site's primary audience. */
+  /** Called whenever the server sends a fresh session-resumption handle (valid 2h). */
+  onResumeHandle?: (handle: string) => void
+  /** Optional handle persisted from a recently dropped/closed session in this visit. */
+  initialResumeHandle?: string
+  /** UI locale at session start. Defaults to 'id'. */
   lang?: 'en' | 'id'
   /** Initial pathname; tool handlers see live values via updateContext. */
   pathname?: string
-  /** Programmatic navigation hook. Defaults to `window.location.assign` if omitted. */
+  /** Programmatic navigation hook. Defaults to window.__astroNavigate / location.assign. */
   navigate?: (path: string) => void
   /** Optional toast hook surfaced to tools that act on the user's behalf. */
   toast?: (msg: string) => void
@@ -73,48 +79,40 @@ export class GeminiLiveClient {
   private activeSources = new Set<AudioBufferSourceNode>()
   private state: AgentState = 'idle'
   private ctxLang: 'en' | 'id' = 'id'
-  private ctxPathname: string = '/'
+  private ctxPathname = '/'
+  private paused = false
   /** Session-resumption handle from the server; passed back on reconnect to restore context. */
   private resumeHandle?: string
-  /** Hard session ceilings — see GUARDRAILS.md (or this file) for rationale. */
   private windDownTimer = 0
   private hardCutoffTimer = 0
-  /** Soft wind-down at 150 s, hard cutoff at 180 s. Protects the free-tier 10 RPM / 1500 RPD budget. */
-  private static readonly WIND_DOWN_MS = 150_000
-  private static readonly HARD_CUTOFF_MS = 180_000
-  /** Each segment recycles the WS via the resumption handle (seamless). After
-   * MAX_RECYCLES the visit hits its ceiling and Aksara winds down for real.
-   * Step 3 (KV) will replace this per-visit ceiling with a per-day budget. */
+  /** Soft segment cap at 4 min; reconnects transparently with resumption handle. */
+  private static readonly SEGMENT_MS = 240_000
   private static readonly MAX_RECYCLES = 2
   private recycleCount = 0
   private reconnecting = false
 
   constructor(private opts: GeminiLiveClientOpts) {
     this.ctxLang = opts.lang ?? 'id'
-    this.ctxPathname = opts.pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+    this.ctxPathname =
+      opts.pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+    this.resumeHandle = opts.initialResumeHandle
   }
 
-  /**
-   * Update the locale/pathname tool handlers see. Call from the host
-   * component whenever the user navigates or switches language so tools
-   * always operate on the live view.
-   */
   updateContext(next: { lang?: 'en' | 'id'; pathname?: string }): void {
     let changed = false
     if (next.lang && next.lang !== this.ctxLang) {
       this.ctxLang = next.lang
       changed = true
-      // Nudge Aksara to switch language smoothly mid-session.
-      this.ws?.send(
-        JSON.stringify({
-          clientContent: {
-            turns: [
-              { role: 'user', parts: [{ text: `[locale changed to ${next.lang}]` }] }
-            ],
-            turnComplete: false
-          }
-        })
-      )
+      if (this.ws?.readyState === WebSocket.OPEN) {
+        this.ws.send(
+          JSON.stringify({
+            clientContent: {
+              turns: [{ role: 'user', parts: [{ text: `[locale changed to ${next.lang}]` }] }],
+              turnComplete: false
+            }
+          })
+        )
+      }
     }
     if (next.pathname && next.pathname !== this.ctxPathname) {
       this.ctxPathname = next.pathname
@@ -123,10 +121,6 @@ export class GeminiLiveClient {
     if (changed) console.log('[gemini-live] context', this.ctxLang, this.ctxPathname)
   }
 
-  /**
-   * Programmatic clientContent turn — used by tools (e.g. read_aloud) to
-   * pipe text back into Aksara's response stream.
-   */
   injectSystemTurn(text: string): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return
     this.ws.send(
@@ -141,9 +135,11 @@ export class GeminiLiveClient {
 
   async connect(): Promise<void> {
     this.setState('connecting')
+    this.paused = false
+    // Pre-warm playback AudioContext synchronously inside the user click gesture
+    // so iOS Safari / Chromium autoplay policies never mute or clip the opening words.
+    this.ensurePlaybackContext()
     try {
-      // Mint token and bundle in parallel — they're independent and the
-      // bundle fetch hits the same origin's edge cache.
       const [token, bundle] = await Promise.all([
         this.fetchToken(),
         loadAksaraContext().catch((e) => {
@@ -152,30 +148,67 @@ export class GeminiLiveClient {
         })
       ])
       const contextSuffix = bundle ? '\n\n' + formatBundleForPrompt(bundle) : ''
-      await this.openSocket(token, contextSuffix)
+      const resumingPriorSession = Boolean(this.resumeHandle)
+      try {
+        await this.openSocket(token, contextSuffix)
+      } catch (openErr) {
+        // If a stale resumption handle was rejected before setup, retry cleanly once without it.
+        if (resumingPriorSession) {
+          console.warn('[gemini-live] stale resume handle rejected — starting fresh session')
+          this.resumeHandle = undefined
+          const freshToken = await this.fetchToken()
+          await this.openSocket(freshToken, contextSuffix)
+        } else {
+          throw openErr
+        }
+      }
       await this.startCapture()
-      this.sendGreetingPrimer()
+      if (this.resumeHandle && resumingPriorSession) {
+        this.injectSystemTurn(
+          '[user resumed after a brief pause — welcome them back in one short natural phrase in the language they were using, then wait silently.]'
+        )
+      } else {
+        this.sendGreetingPrimer()
+      }
       this.armSessionCaps()
       this.setState('listening')
     } catch (e) {
       const err = this.classifyError(e)
       this.opts.onError?.(err)
-      // Sleeping states get their own animation; everything else is "error"
       this.setState(err.kind === 'rate-limit' || err.kind === 'quota' ? 'sleeping' : 'error')
       this.disconnect({ keepState: true })
       throw e
     }
   }
 
+  private ensurePlaybackContext(): void {
+    if (typeof window === 'undefined') return
+    if (!this.playbackCtx) {
+      const Ctx =
+        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      this.playbackCtx = new Ctx({ sampleRate: OUTPUT_SAMPLE_RATE })
+      this.playbackDest = this.playbackCtx.createMediaStreamDestination()
+      this.opts.onPlaybackTrack?.(this.playbackDest.stream.getAudioTracks()[0])
+    }
+    if (this.playbackCtx.state === 'suspended') {
+      void this.playbackCtx.resume().catch(() => {})
+    }
+  }
+
   private classifyError(raw: unknown): AgentError {
     if (raw instanceof Error) {
       const m = raw.message
-      // Token mint failures are formatted by fetchToken with the body verbatim.
       try {
         const inner = m.match(/\{.*\}/s)?.[0]
         if (inner) {
-          const parsed = JSON.parse(inner) as { kind?: ErrorKind; retryAfter?: number; error?: string }
-          if (parsed.kind) return { kind: parsed.kind, message: parsed.error ?? m, retryAfter: parsed.retryAfter }
+          const parsed = JSON.parse(inner) as {
+            kind?: ErrorKind
+            retryAfter?: number
+            error?: string
+          }
+          if (parsed.kind) {
+            return { kind: parsed.kind, message: parsed.error ?? m, retryAfter: parsed.retryAfter }
+          }
         }
       } catch {}
       if (/permission|NotAllowedError|denied/i.test(m)) {
@@ -191,8 +224,16 @@ export class GeminiLiveClient {
 
   disconnect(opts: { keepState?: boolean } = {}): void {
     this.clearSessionCaps()
-    if (this.ws && this.ws.readyState !== WebSocket.CLOSED) this.ws.close()
+    this.paused = false
+    const old = this.ws
     this.ws = undefined
+    if (old) {
+      old.onopen = null
+      old.onmessage = null
+      old.onerror = null
+      old.onclose = null
+      if (old.readyState !== WebSocket.CLOSED) old.close()
+    }
     this.stopAllPlayback()
     this.worklet?.disconnect()
     this.worklet = undefined
@@ -204,70 +245,55 @@ export class GeminiLiveClient {
     this.playbackCtx = undefined
     this.playbackDest = undefined
     this.opts.onPlaybackTrack?.(undefined)
-    // When connect() fails into a sleeping/error state we don't want to
-    // immediately blow it away by setting 'idle'.
     if (!opts.keepState) this.setState('idle')
   }
 
   /**
-   * Pause the session WITHOUT killing the WebSocket. The mic tracks are
-   * muted (still producing silence, no upstream tokens spent), playback
-   * is stopped mid-chunk, the hard-cutoff timer is paused. A subsequent
-   * resume() un-mutes the mic and Aksara picks up the same conversation
-   * — no auth_tokens call, no fresh setup turn, no mic check.
-   *
-   * Used by voiceStore.stop() so "stop and start again within the same
-   * visit" doesn't lose the conversational thread.
+   * Pause cleanly without burning upstream audio frames: gates the worklet,
+   * notifies Gemini 3.8 Live's VAD via `audioStreamEnd: true`, mutes the mic
+   * tracks, and halts active playback while keeping the socket warm for quick resume.
    */
   pause(): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return
+    this.paused = true
     this.mic?.getTracks().forEach((t) => (t.enabled = false))
+    try {
+      this.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }))
+    } catch {}
     this.stopAllPlayback()
     this.clearSessionCaps()
     this.setState('idle')
   }
 
   /**
-   * Inverse of pause(). Returns true if the existing WS could be reused;
-   * false means the WS is dead and the caller should do a full connect().
+   * Resume a paused session over the warm WS if still open; returns false if
+   * the socket died so the caller falls through to connect() (with resumeHandle).
    */
   resume(): boolean {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return false
+    this.ensurePlaybackContext()
+    this.paused = false
     this.mic?.getTracks().forEach((t) => (t.enabled = true))
     this.armSessionCaps()
-    // Quick acknowledgement nudge so Aksara doesn't just sit silent.
     this.injectSystemTurn(
-      '[user resumed after a brief pause within the same visit — acknowledge them briefly in the language they were using (e.g. "hai lagi" / "hey, you\'re back"), then go quiet. DO NOT re-do the mic check or the full greeting. The conversation history above this hint is intact — pick up where you left off if relevant.]'
+      '[user resumed after a brief pause within the same visit — welcome them back in one short natural phrase in the language they were using, then wait silently. Do NOT redo the greeting.]'
     )
     this.setState('listening')
     return true
   }
 
-  /** True iff the WS is alive and the session can be resumed. */
   get isResumable(): boolean {
     return this.ws !== undefined && this.ws.readyState === WebSocket.OPEN
   }
 
-  /**
-   * Hard session ceilings — Gemini Live's free tier is 10 RPM / 1500 RPD.
-   * A single visitor parking on the page indefinitely could drain the day's
-   * budget for everyone, so we cap every session at 3 minutes with a 30 s
-   * graceful wind-down. The model gets a synthetic prompt at the wind-down
-   * mark telling it to wrap warmly, then the WS gets closed at the hard mark.
-   */
   private armSessionCaps(): void {
     this.clearSessionCaps()
-    // Each segment runs up to HARD_CUTOFF_MS, then recycles the socket via the
-    // resumption handle so the conversation continues seamlessly. No per-segment
-    // "session closing" message anymore — the recycle is meant to be invisible.
-    this.hardCutoffTimer = window.setTimeout(() => this.recycleOrEnd(), GeminiLiveClient.HARD_CUTOFF_MS)
+    this.hardCutoffTimer = window.setTimeout(
+      () => this.recycleOrEnd(),
+      GeminiLiveClient.SEGMENT_MS
+    )
   }
 
-  /**
-   * At a segment boundary (our timer) or a server `goAway`: if we still hold a
-   * resumption handle and haven't hit the per-visit ceiling, reconnect-with-
-   * handle to keep going. Otherwise wind down for real with a warm goodbye.
-   */
   private recycleOrEnd(): void {
     this.clearSessionCaps()
     if (this.resumeHandle && this.recycleCount < GeminiLiveClient.MAX_RECYCLES) {
@@ -278,27 +304,16 @@ export class GeminiLiveClient {
     }
     console.log('[gemini-live] per-visit ceiling reached — winding down')
     this.injectSystemTurn(
-      '[wind down — the conversation has reached its limit for now and will close in a few seconds. ' +
-      'In the language the visitor has been using, warmly let them know they can come back anytime — ' +
-      "even tomorrow — and you'll pick things up. One short, warm goodbye. Do not over-apologize, " +
-      'do not pretend it was your idea.]'
+      '[wind down — the live session has reached its per-visit limit and will close in a few seconds. ' +
+        'In the language the visitor has been using, warmly let them know they can tap back in anytime. One short warm goodbye.]'
     )
     this.windDownTimer = window.setTimeout(() => this.disconnect(), 8000)
   }
 
-  /**
-   * Seamless reconnect that preserves the conversation: mint a fresh ephemeral
-   * token, open a new socket passing the stored resumption handle, re-arm caps.
-   * Mic capture + playback contexts stay alive (the worklet targets `this.ws`,
-   * which we reassign). No greeting / mic-check. Fail-safe: any error falls back
-   * to a clean disconnect, so the worst case equals the pre-resumption behavior.
-   */
   private async reconnectWithHandle(): Promise<void> {
     if (this.reconnecting) return
     this.reconnecting = true
     try {
-      // Detach the old socket's handlers so its close() doesn't trip the
-      // teardown/reconnect logic, then close it. Mic + playback stay up.
       const old = this.ws
       this.ws = undefined
       if (old) {
@@ -314,7 +329,6 @@ export class GeminiLiveClient {
       ])
       const contextSuffix = bundle ? '\n\n' + formatBundleForPrompt(bundle) : ''
       await this.openSocket(token, contextSuffix)
-      // No greeting primer: the server restores context from the handle.
       this.armSessionCaps()
       this.setState('listening')
     } catch (e) {
@@ -344,7 +358,6 @@ export class GeminiLiveClient {
 
   private async fetchToken(): Promise<string> {
     const url = `${TOKEN_ENDPOINT}/token`
-    console.log('[gemini-live] POST', url)
     let res: Response
     try {
       res = await fetch(url, { method: 'POST' })
@@ -352,21 +365,17 @@ export class GeminiLiveClient {
       throw new Error(`Network: ${(e as Error).message}`)
     }
     if (!res.ok) {
-      // Worker returns { error, kind, retryAfter? } — pass it through so
-      // classifyError can pick it up.
       const body = await res.text().catch(() => '')
       throw new Error(`Token mint failed ${res.status}: ${body}`)
     }
     const body = (await res.json()) as { name?: string }
     if (!body.name) throw new Error('Token response missing "name" field')
-    console.log('[gemini-live] got ephemeral token')
     return body.name
   }
 
   private openSocket(token: string, contextSuffix = ''): Promise<void> {
     const url = `${LIVE_WS_BASE}?access_token=${encodeURIComponent(token)}`
     const systemText = AKSARA_SYSTEM_PROMPT + contextSuffix
-    console.log('[gemini-live] WS opening', LIVE_WS_BASE, '— systemInstruction', systemText.length, 'chars')
     return new Promise((resolve, reject) => {
       const ws = new WebSocket(url)
       this.ws = ws
@@ -375,7 +384,6 @@ export class GeminiLiveClient {
       let setupAcked = false
 
       ws.onopen = () => {
-        console.log('[gemini-live] WS open, sending setup')
         ws.send(
           JSON.stringify({
             setup: {
@@ -383,11 +391,12 @@ export class GeminiLiveClient {
               generationConfig: {
                 responseModalities: ['AUDIO'],
                 speechConfig: {
+                  // Native-audio gemini-3.8-live does not accept speechConfig.languageCode;
+                  // language selection is handled smoothly through systemInstruction + audio.
                   voiceConfig: {
-                    prebuiltVoiceConfig: { voiceName: AKSARA_VOICE },
-                  },
-                  languageCode: 'id-ID',
-                },
+                    prebuiltVoiceConfig: { voiceName: AKSARA_VOICE }
+                  }
+                }
               },
               systemInstruction: { parts: [{ text: systemText }] },
               tools: AKSARA_GEMINI_TOOLS,
@@ -395,26 +404,26 @@ export class GeminiLiveClient {
                 automaticActivityDetection: {
                   startOfSpeechSensitivity: 'START_SENSITIVITY_HIGH',
                   endOfSpeechSensitivity: 'END_SENSITIVITY_HIGH',
-                },
+                  prefixPaddingMs: 120,
+                  silenceDurationMs: 600
+                }
               },
-              // Session resumption: the server emits sessionResumptionUpdate frames
-              // carrying a newHandle; we store it (see handleServer) and pass it back
-              // on reconnect to restore conversation context. null = fresh session.
               sessionResumption: { handle: this.resumeHandle ?? null },
-              // Context-window compression (sliding window) lifts the 15-min audio
-              // session ceiling to unlimited by pruning the oldest turns server-side.
-              contextWindowCompression: { slidingWindow: {} },
-            },
+              contextWindowCompression: {
+                triggerTokens: '25000',
+                slidingWindow: { targetTokens: '12000' }
+              }
+            }
           })
         )
       }
 
       ws.onmessage = async (ev) => {
+        if (this.ws !== ws) return
         try {
           const text = await toText(ev.data)
           const msg = JSON.parse(text)
           if (msg.setupComplete && !setupAcked) {
-            console.log('[gemini-live] setupComplete')
             setupAcked = true
             resolve()
           }
@@ -430,29 +439,36 @@ export class GeminiLiveClient {
       }
 
       ws.onclose = (ev) => {
-        console.log('[gemini-live] WS close', ev.code, ev.reason)
-        // Codes 1008 (policy), 1011 (server), 1013 (try-again) on Gemini
-        // Live's WS map to rate-limit/quota in practice. Treat as sleeping.
+        if (this.ws !== ws) return
         const rateLimitCodes = [1008, 1011, 1013]
         if (!setupAcked) {
           if (rateLimitCodes.includes(ev.code)) {
-            const synthetic = JSON.stringify({ kind: 'rate-limit', retryAfter: 60, error: ev.reason })
+            const synthetic = JSON.stringify({
+              kind: 'rate-limit',
+              retryAfter: 60,
+              error: ev.reason || `WS ${ev.code}`
+            })
             reject(new Error(`Token mint failed 429: ${synthetic}`))
           } else {
             reject(new Error(`WebSocket closed: ${ev.code} ${ev.reason}`))
           }
-        } else if (rateLimitCodes.includes(ev.code) && this.state !== 'idle' && this.state !== 'sleeping') {
-          // Mid-session rate-limit: surface to the app and enter sleeping.
-          this.opts.onError?.({ kind: 'rate-limit', message: `WS ${ev.code}: ${ev.reason}`, retryAfter: 60 })
+        } else if (
+          rateLimitCodes.includes(ev.code) &&
+          this.state !== 'idle' &&
+          this.state !== 'sleeping'
+        ) {
+          this.opts.onError?.({
+            kind: 'rate-limit',
+            message: `WS ${ev.code}: ${ev.reason}`,
+            retryAfter: 60
+          })
           this.setState('sleeping')
           this.disconnect({ keepState: true })
+        } else if (ev.code === 1006 && this.resumeHandle && this.state !== 'idle' && this.state !== 'sleeping') {
+          // Unexpected network drop mid-conversation — transparently resume with handle.
+          console.warn('[gemini-live] unexpected 1006 drop — attempting resume')
+          void this.reconnectWithHandle()
         } else if (this.state === 'idle') {
-          // WS died while paused — most likely Gemini's own idle timeout
-          // or a network blip after the visitor paused. Clear the ws ref so
-          // isResumable starts returning false and voiceStore.start() drops
-          // the stale client + does a fresh connect on the next click,
-          // instead of bailing on `if (_client) return` like before.
-          console.log('[gemini-live] WS died while paused — marking unresumable')
           this.ws = undefined
         } else if (this.state !== 'sleeping') {
           this.disconnect()
@@ -461,21 +477,14 @@ export class GeminiLiveClient {
     })
   }
 
-  /**
-   * Synthetic first turn that asks Aksara to greet the user. The text
-   * mirrors the trigger string the system prompt watches for. Locale +
-   * hour are included so the greeting can be time-aware.
-   */
   private sendGreetingPrimer(): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return
-    const lang: 'en' | 'id' = this.opts.lang ?? 'id'
+    const lang: 'en' | 'id' = this.ctxLang
     const hour = new Date().getHours()
     this.ws.send(
       JSON.stringify({
         clientContent: {
-          turns: [
-            { role: 'user', parts: [{ text: buildSessionStartHint({ lang, hour }) }] }
-          ],
+          turns: [{ role: 'user', parts: [{ text: buildSessionStartHint({ lang, hour }) }] }],
           turnComplete: true
         }
       })
@@ -483,8 +492,10 @@ export class GeminiLiveClient {
   }
 
   private async startCapture(): Promise<void> {
-    console.log('[gemini-live] startCapture')
     this.captureCtx = new AudioContext({ sampleRate: INPUT_SAMPLE_RATE })
+    if (this.captureCtx.state === 'suspended') {
+      await this.captureCtx.resume().catch(() => {})
+    }
     await this.captureCtx.audioWorklet.addModule('/voice/pcm-worklet.js')
 
     try {
@@ -493,27 +504,23 @@ export class GeminiLiveClient {
           echoCancellation: true,
           noiseSuppression: true,
           autoGainControl: true,
-          channelCount: 1,
-        },
+          channelCount: 1
+        }
       })
     } catch (e) {
-      // Re-tag the error so classifyError routes it to 'mic-denied'.
       throw new Error(`Mic permission denied: ${(e as Error).message}`)
     }
-    console.log('[gemini-live] mic granted, ctx sampleRate', this.captureCtx.sampleRate)
     const source = this.captureCtx.createMediaStreamSource(this.mic)
     this.worklet = new AudioWorkletNode(this.captureCtx, 'pcm16-downsampler')
-    let chunkCount = 0
     this.worklet.port.onmessage = (ev) => {
-      const buf = ev.data as ArrayBuffer
+      if (this.paused) return
       if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return
-      if (chunkCount === 0) console.log('[gemini-live] first audio chunk out')
-      chunkCount++
+      const buf = ev.data as ArrayBuffer
       this.ws.send(
         JSON.stringify({
           realtimeInput: {
-            audio: { data: arrayBufferToBase64(buf), mimeType: 'audio/pcm;rate=16000' },
-          },
+            audio: { data: arrayBufferToBase64(buf), mimeType: 'audio/pcm;rate=16000' }
+          }
         })
       )
     }
@@ -521,9 +528,6 @@ export class GeminiLiveClient {
   }
 
   private handleServer(msg: any) {
-    // First-glance log of any non-setup server frame so we can see what
-    // shape Gemini actually sends back in the wild.
-    if (!msg.setupComplete) console.log('[gemini-live] server frame', Object.keys(msg))
     if (msg.serverContent) {
       const sc = msg.serverContent
       if (sc.interrupted) {
@@ -546,19 +550,16 @@ export class GeminiLiveClient {
       if (sc.turnComplete) this.setState('listening')
     }
     if (msg.toolCall) {
-      console.log('[gemini-live] toolCall', msg.toolCall)
       this.dispatchToolCalls(msg.toolCall.functionCalls ?? [])
     }
     if (msg.sessionResumptionUpdate) {
       const u = msg.sessionResumptionUpdate
       if (u.resumable && u.newHandle) {
         this.resumeHandle = u.newHandle
-        console.log('[gemini-live] resumption handle updated', String(u.newHandle).slice(0, 12) + '…')
+        this.opts.onResumeHandle?.(u.newHandle)
       }
     }
     if (msg.goAway) {
-      // Google force-closes the WS ~every 10 min; goAway warns ahead of time.
-      // Recycle-with-handle so the conversation survives the forced drop.
       console.warn('[gemini-live] goAway — timeLeft', msg.goAway?.timeLeft)
       this.recycleOrEnd()
     }
@@ -572,14 +573,8 @@ export class GeminiLiveClient {
         this.opts.navigate ??
         ((path) => {
           if (typeof window === 'undefined') return
-          // Prefer Astro's client-side navigate (exposed by BaseLayout as
-          // window.__astroNavigate) — it preserves module-level state, so
-          // the WebSocket + audio playback survive the route swap.
-          // window.location.assign would do a full reload and kill the WS,
-          // cutting Aksara off mid-sentence.
-          const astroNav = (window as any).__astroNavigate as
-            | ((p: string) => void)
-            | undefined
+          const astroNav = (window as unknown as { __astroNavigate?: (p: string) => void })
+            .__astroNavigate
           if (typeof astroNav === 'function') {
             astroNav(path)
           } else {
@@ -603,21 +598,19 @@ export class GeminiLiveClient {
           return {
             id: call.id,
             name: call.name,
-            response: { error: (e as Error).message },
+            response: { error: (e as Error).message }
           }
         }
       })
     )
-    this.ws?.send(JSON.stringify({ toolResponse: { functionResponses: responses } }))
+    if (this.ws?.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify({ toolResponse: { functionResponses: responses } }))
+    }
   }
 
   private enqueuePlayback(b64: string) {
-    if (!this.playbackCtx) {
-      this.playbackCtx = new AudioContext({ sampleRate: OUTPUT_SAMPLE_RATE })
-      this.playbackDest = this.playbackCtx.createMediaStreamDestination()
-      this.opts.onPlaybackTrack?.(this.playbackDest.stream.getAudioTracks()[0])
-    }
-    const ctx = this.playbackCtx
+    this.ensurePlaybackContext()
+    const ctx = this.playbackCtx!
     const bytes = base64ToUint8Array(b64)
     const int16 = new Int16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2)
     const float = new Float32Array(int16.length)
@@ -628,9 +621,15 @@ export class GeminiLiveClient {
     src.buffer = buf
     src.connect(ctx.destination)
     if (this.playbackDest) src.connect(this.playbackDest)
-    const startAt = Math.max(ctx.currentTime, this.playbackQueueEnd)
-    src.start(startAt)
-    this.playbackQueueEnd = startAt + buf.duration
+
+    // When starting a fresh utterance (queue idle), add a tiny lead-in buffer
+    // so the browser audio graph never clips the first 40-60ms.
+    const baseStart =
+      this.playbackQueueEnd <= ctx.currentTime
+        ? ctx.currentTime + INITIAL_PLAYBACK_LEAD_S
+        : this.playbackQueueEnd
+    src.start(baseStart)
+    this.playbackQueueEnd = baseStart + buf.duration
     this.activeSources.add(src)
     src.onended = () => this.activeSources.delete(src)
   }
@@ -648,13 +647,16 @@ export class GeminiLiveClient {
 
 function arrayBufferToBase64(buf: ArrayBuffer): string {
   const bytes = new Uint8Array(buf)
+  const chunkSize = 0x8000
   let bin = ''
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i])
-  return btoa(bin)
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunkSize))
+  }
+  return globalThis.btoa(bin)
 }
 
 function base64ToUint8Array(b64: string): Uint8Array {
-  const bin = atob(b64)
+  const bin = globalThis.atob(b64)
   const arr = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i)
   return arr
