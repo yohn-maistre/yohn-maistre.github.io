@@ -1,28 +1,97 @@
 ---
+import type { Media } from '../../utils/sortMedia.ts'
+import { getMediaYear } from '../../utils/sortMedia.ts'
+
 interface Props {
-  media: any;
-  uniqueId: string;
+  media: Media
+  uniqueId: string
 }
 
-const { media, uniqueId } = Astro.props;
+const { media, uniqueId } = Astro.props
+const creator = media.creator || media.author || ''
+const year = getMediaYear(media)
+const shelf = media.shelf || media.genre || ''
+const searchHaystack = `${media.title} ${creator} ${shelf} ${year ?? ''}`.toLowerCase()
+
+const payload = JSON.stringify({
+  type: media.type,
+  title: media.title,
+  creator,
+  shelf,
+  year,
+  date: media.date || '',
+  score: media.score ?? null,
+  comment: media.comment || '',
+  quote: media.quote || '',
+  cover: media.cover || '',
+  link: media.link || ''
+})
 ---
 
-<div class='group relative overflow-hidden rounded-lg cursor-pointer transition-all duration-300 hover:shadow-xl' title={media.title} data-media-id={uniqueId}>
-  <div class='aspect-[2/3] w-full overflow-hidden bg-background sm:min-w-[80px]'>
-    <img 
-      src={media.cover} 
-      alt={media.title} 
-      class='h-full w-full object-cover transition-transform duration-500 group-hover:scale-110'
-      loading={'lazy'}
-      decoding='async'
-      onerror="this.src='/cover/b1.png'; this.onerror=null;"
-    />
+<div
+  class='media-card-tile group relative w-full overflow-hidden rounded-xl border border-border/60 bg-muted/40 transition-all duration-300 hover:-translate-y-0.5 hover:border-border hover:shadow-lg'
+  title={creator ? `${media.title} — ${creator}` : media.title}
+  data-media-item
+  data-media-id={uniqueId}
+  data-type={media.type}
+  data-search={searchHaystack}
+>
+  <div class='relative aspect-[2/3] w-full overflow-hidden bg-muted/60'>
+    {
+      media.cover ? (
+        <img
+          src={media.cover}
+          alt={media.title}
+          class='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105'
+          loading='lazy'
+          decoding='async'
+          referrerpolicy='no-referrer'
+          onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.classList.remove('hidden');"
+        />
+      ) : null
+    }
+    <div
+      class:list={[
+        'media-fallback flex h-full w-full flex-col justify-between bg-gradient-to-br from-muted via-muted/80 to-background p-3 text-left',
+        media.cover ? 'hidden' : ''
+      ]}
+    >
+      <span class='text-[10px] font-medium uppercase tracking-wider text-muted-foreground/80'>
+        {year ?? media.type}
+      </span>
+      <div class='space-y-1'>
+        <p class='line-clamp-4 text-xs font-semibold leading-snug text-foreground'>
+          {media.title}
+        </p>
+        {
+          creator && (
+            <p class='line-clamp-2 text-[11px] leading-tight text-muted-foreground'>{creator}</p>
+          )
+        }
+      </div>
+    </div>
   </div>
-  <div class='absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3'>
-    <p class='text-white bg-[rgba(25,29,39,0.6)] text-sm font-medium line-clamp-1 p-1 rounded'>{media.title}</p>
+
+  <div
+    class='pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/30 to-transparent p-2.5 opacity-0 transition-opacity duration-250 group-hover:opacity-100 group-focus-within:opacity-100'
+  >
+    <p class='line-clamp-2 text-xs font-semibold leading-snug text-white drop-shadow-sm'>
+      {media.title}
+    </p>
+    {
+      (creator || year) && (
+        <p class='mt-0.5 line-clamp-1 text-[11px] text-white/75'>
+          {[creator, year].filter(Boolean).join(' · ')}
+        </p>
+      )
+    }
   </div>
-  <button 
-    class='media-item-btn absolute inset-0'
-    data-dialog-id={uniqueId}
-  ></button>
+
+  <button
+    type='button'
+    class='media-item-btn absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+    aria-label={`View details for ${media.title}`}
+    data-media-json={payload}
+  >
+  </button>
 </div>
