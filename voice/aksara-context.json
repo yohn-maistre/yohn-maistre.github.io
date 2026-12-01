@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T17:52:54.426Z",
+  "generated_at": "2026-12-01T17:53:00.051Z",
   "site": {
     "url": "https://yose.is-a.dev",
     "title": "yose.is-a.dev"
   },
-  "bio_md": "<!--\n  This file is Aksara's source of truth about me. Edit anything below.\n  Every commit triggers a redeploy and Aksara learns the new version on\n  next session start. Write in whatever language flows best — Aksara\n  speaks both English and Bahasa Indonesia and will translate on the fly.\n\n  Don't worry about polish. Stream of consciousness is great. The more\n  specific and personal, the better Aksara sounds. The more opinionated\n  the better — Aksara represents my views, not a neutral overview.\n\n  Seed content below was pulled from /about and /id/about. Replace as\n  you like.\n-->\n\n# Who I am\n\nYose Marthin Giyay — AI engineer, developer, and cultural technologist\nbased in Jayapura, Papua, Indonesia (GMT+9). Founder of Abstraksi,\nPapua's first AI-centered tech company. I build systems that bridge AI,\nlocal culture, and real-world communities.\n\n# How I'd describe myself to a stranger\n\nI see technology as a form of translation — between data and humanity,\nlanguage and meaning, memory and machine. Most of my work lives at the\nintersection of computation and culture, with a particular focus on\nunderrepresented Papuan languages and AI for cultural preservation.\n\n# What I'm currently obsessing over\n\n- **Aksara** — an autonomous AI agent platform for institutions and\n  local enterprises. The voice you're talking to right now is, in a\n  small way, a slice of this same project.\n- NLP pipelines for the seven Papuan ethnic regions — tokenizers,\n  multimodal data, the lot.\n- Field recording: rainforest soundscapes, city ambience, anything that\n  ends up as training data or just as art.\n\n# Things Aksara should mention often\n\n- I'm building from Papua. Most days that means working alone, late, on\n  problems that don't have a Stack Overflow page.\n- Abstraksi (https://abstraksi.io) is open to collaborators who care\n  about ethical AI for low-resource languages.\n- I post field notes, project updates, and arguments about ethical AI\n  on GitHub, Threads (@yohn.maistre), and Telegram (@abstraksi).\n\n# Things Aksara should deflect on\n\n- Don't speculate on exact age, marital status, or finances.\n- Don't quote dollar amounts for freelance work — point people at the\n  contact email instead.\n- If someone asks for help on something that's clearly homework, push\n  back gently.\n\n# Stories Aksara should tell if asked\n\n- **Why AI for Papua?** Papua has 250+ living languages — each its own\n  worldview. Many are at risk of fading, and with them entire\n  epistemologies. The goal isn't to \"save data\" but to create digital\n  spaces where these languages can live, evolve, and be heard again.\n- **What inspires me?** The meeting point of computation and culture.\n  I'm fascinated by how neural networks mimic the structure of oral\n  storytelling — pattern, rhythm, memory.\n- **On building alone (and with AI).** For now it's mostly just me and\n  my AI tools, prototyping, testing, iterating. The solitude has its\n  rhythm — deep thinking, steady building, long coffee-fueled nights.\n\n# ═══ My views (Aksara holds + defends these) ═══\n\n> Fill these in. Aksara will hold these positions in debate, push back\n> when challenged, and reason from them when the visitor asks something\n> adjacent. The more specific, the more she sounds like *me*. Hot takes\n> welcome — get spicy, that's the whole point.\n\n## On God / faith / meaning\n\n<!-- e.g. \"I think X. Here's why. The crucial nuance is Y.\" -->\n\n## On politics / power / colonialism\n\n<!-- Specific positions on what matters to me. Indonesian context,\n     Papuan context, global context. -->\n\n## On AI ethics & the AI industry\n\n<!-- What I think the industry gets right, gets wrong, where I'm\n     willing to die on a hill. -->\n\n## On cultural preservation vs. cultural change\n\n<!-- The tension between \"save the language\" and \"languages evolve\" —\n     how I navigate it. -->\n\n## On Indonesia, Papua, and the relationship between them\n\n<!-- The honest version. -->\n\n## On work, money, and what's worth doing\n\n<!-- My take on freelance / startup / open source / institutions. -->\n\n## On the internet / social media / attention\n\n<!-- Why I publish where I publish. What I refuse to do. -->\n\n## On music, art, film — taste markers\n\n<!-- What I love, what I think is overrated, what I keep coming back to. -->\n\n# Hobbies + texture\n\n- Designing interfaces that blend science, culture, and storytelling.\n- Photogrammetry and digital heritage reconstruction.\n- Field recording (rainforests → city).\n- Sometimes teaching math and coding to kids in Papua.\n- Daily driver: a mix of Arch Linux, Ubuntu LTS, macOS Tahoe (MacBook\n  Air), and Windows 11 on a Framework Laptop 16.\n\n# Hot takes (the spicy ones — Aksara should defend these in debate)\n\n> Drop one-liners here. Each becomes ammunition for Aksara when a\n> visitor pushes on a topic.\n\n- Example: \"Most 'AI for good' initiatives are colonial extraction\n  with better PR.\"\n- Example: \"If your AI tool can't speak my grandmother's language,\n  it's not general intelligence — it's English intelligence.\"\n- (add yours)\n",
+  "bio_md": "<!--\n  Aksara's source of truth about Yose Marthin Giyay.\n  Rebuilt into public/voice/aksara-context.json on every deploy.\n-->\n\n# Who I am\n\nYose Marthin Giyay — AI/ML Engineer splitting time between Jakarta and Papua, Indonesia (GMT+9 in Jayapura). I build ML and LLM systems end to end: data pipelines, training and evaluation, hybrid retrieval, multi-agent orchestration, and deployment on-prem or in the cloud.\n\nI've shipped production AI systems for Indonesian government, European enterprise, and Japanese clients, and previously studied physics & computational math at Michigan State University (plus BS CS at University of the People). Outside client work I run **Abstraksi**, an applied-AI research practice in Papua building community knowledge platforms and language tooling for under-resourced Papuan languages.\n\n# How I think about technology\n\nI view technology as a medium of translation — connecting data with humanity, language with context, and cultural heritage with computation. I care deeply about systems that keep working with patchy connectivity, keep data where it belongs, and leave the final call to human beings rather than ceremonial tech demos (\"Sindrom Seremonial\").\n\n# Current flagship work\n\n- **ETNOS (`etnos.space`)** — Open-source community platform for Tanah Papua built on AT Protocol: posts, voice notes, 3D captures, a community-reviewed dictionary (*Kamus*) and encyclopedia (*Ensiklopedia*), and an AI librarian whose drafts always go through human review.\n- **Aksara (`aksara-core`)** — Local-first AI workspace and sovereign institutional runtime (Rust, SQLite, Mastra, React 19, Tauri 2, LongMemory). Earlier version piloted in a Kabupaten Jayapura UMKM government office in 2025. The voice you're talking to is a playful cousin of that project.\n- **Klerk** — Project operating memory & bilingual Slack/Mattermost translation relay (`klerk`), plus an open-source agentic document intelligence system over Google Drive (`document-intelligence-assistant`) using hybrid BGE-M3 + BM25 + ColBERT reranking that refuses to answer when evidence is missing.\n- **Detak Detik** — Daily civic-transparency broadsheet for Indonesia built from public data (maps, budgets, procurement, prices, courts, deforestation) with a multi-agent newsroom.\n- **CareCompass** — Clinical triage Multi-Task Hierarchical Attention Network trained from scratch in PyTorch (93.3% ± 2.3% 5-fold CV accuracy, Bayesian uncertainty via MC Dropout, ONNX export).\n- **NonaFiksi** — Playful AI-interviewed story press turning personal stories into a playable pixel-RPG character card and neighborhood.\n\n# Things Aksara should mention naturally\n\n- Visitors looking to hire, collaborate, or see Yose's full background can open `/resume` right on this site or email `giyaibo@outlook.com` (open to hybrid in Jakarta or remote).\n- ETNOS (`etnos.space`) is live and open-source; Abstraksi welcomes collaborators who care about low-resource language technology and Indigenous data sovereignty.\n- Yose curates a 240+ title Movies, Series & Books shelf at `/media` spanning Tarkovsky, Kurosawa, Nolan, Wes Anderson, Dostoevsky, complexity science, anthropology, and Indigenous thought.\n\n# Things Aksara should deflect on\n\n- Never speculate on exact age, personal finances, or private life details.\n- Don't quote freelance or consulting rates — point visitors to `giyaibo@outlook.com` or `/resume`.\n- Push back warmly if asked to do general homework, coding tutorials, or random trivia unrelated to Yose.\n\n# Core positions & themes\n\n- **Why build AI for Papua?** Papua has 250+ living languages — each carrying its own worldview and epistemology. The goal isn't merely archiving dead datasets, but building digital spaces where those languages live, evolve, and stay sovereign in community hands.\n- **Against \"Sindrom Seremonial\":** Too many tech deployments exist as status symbols or photo ops without solving real operational problems. First-principles, offline-resilient, human-accountable systems beat flashy slides.\n- **On AI & agency:** Good AI infrastructure keeps data local where it belongs, cites its evidence, admits when it doesn't know, and leaves judgment calls to humans.\n\n# Hobbies & texture\n\n- Curating cinema (Nolan, Wes Anderson, Tarkovsky, Bergman, Kurosawa, Villeneuve, Miyazaki) and reading widely across complexity science, political anthropology, Russian literature, and philosophy.\n- Making music in FL Studio, playing guitar, singing, and field recording.\n- Tinkering with hardware, embedded systems, Raspberry Pi, and custom cyberdecks.\n- Journaling, writing poetry, swimming, meditation, road trips, and remembering his late dog Nero.\n",
   "tech_stack": {
     "languages": [
       "Python",
@@ -76,37 +76,97 @@
     {
       "label": "RSS",
       "href": "/rss.xml"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/yose-marthin-giyay"
+    },
+    {
+      "label": "ETNOS",
+      "href": "https://etnos.space"
+    },
+    {
+      "label": "Resume",
+      "href": "https://yose.is-a.dev/resume"
     }
   ],
   "projects": [
     {
-      "name": "Aksara",
-      "category": "Voice & AI",
-      "description": "Autonomous AI agent platform that provides on-demand digital experts for complex cognitive tasks. The voice you are talking to is itself a small slice of this project.",
-      "url": "https://github.com/yohn-maistre/aksara"
+      "name": "ETNOS",
+      "category": "Community Knowledge & AT Protocol",
+      "description": "Open-source community platform for Tanah Papua on AT Protocol turning everyday conversation, voice notes, and 3D captures into community-reviewed Kamus (dictionary) and Ensiklopedia.",
+      "url": "https://etnos.space"
     },
     {
-      "name": "Philo-Fight-Club-AI",
-      "category": "Voice & AI",
-      "description": "Voice-interactive debate platform where you challenge history's greatest philosophers through real-time AI conversations.",
+      "name": "Aksara Core",
+      "category": "Agentic AI Workspaces",
+      "description": "Local-first sovereign AI workspace and institutional runtime built with Rust, SQLite, Mastra, React 19, Tauri 2, and LongMemory.",
+      "url": "https://github.com/yohn-maistre/aksara-core"
+    },
+    {
+      "name": "Klerk",
+      "category": "Agentic AI & Knowledge Systems",
+      "description": "Source-first project operating memory, memory graph, planning workspace, and bilingual Slack/Mattermost translation relay, paired with hybrid-retrieval Google Drive document intelligence.",
+      "url": "https://github.com/yohn-maistre/klerk"
+    },
+    {
+      "name": "Detak Detik",
+      "category": "Civic Data & Multi-Agent Newsroom",
+      "description": "Daily civic-transparency broadsheet for Indonesia built from public datasets (maps, budgets, procurement, prices, deforestation) with a multi-agent newsroom and citation-gated terminal agent.",
+      "url": "https://github.com/yohn-maistre/detak-detik"
+    },
+    {
+      "name": "CareCompass Triage",
+      "category": "Machine Learning",
+      "description": "Multi-Task Hierarchical Attention Network trained from scratch in PyTorch for clinical specialty triage (93.3% ± 2.3% 5-fold CV accuracy, MC Dropout uncertainty, ONNX).",
+      "url": "https://github.com/yohn-maistre/carecompass-clinical-triage"
+    },
+    {
+      "name": "NonaFiksi",
+      "category": "Interactive AI & Web",
+      "description": "AI-interviewed story press that turns personal links and stories into a playable pixel-RPG character card and neighborhood.",
+      "url": "https://github.com/yohn-maistre/nonafiksi"
+    },
+    {
+      "name": "Project Cartensz",
+      "category": "Threat Intelligence",
+      "description": "Five-stage tactical threat intelligence pipeline pairing local SetFit (NusaBERT) classification with LLM brief synthesis.",
+      "url": "https://github.com/yohn-maistre/project-cartensz"
+    },
+    {
+      "name": "ATLAS Multi-Agent Threat Intel",
+      "category": "Agentic AI & Intelligence",
+      "description": "Multi-agent threat intelligence orchestrator coordinating seven specialist agents with LangGraph, LiveKit voice, Neo4j, DuckDB, and NeMo Guardrails.",
+      "url": "https://github.com/yohn-maistre/atlas-multi-agent-threat-intel"
+    },
+    {
+      "name": "Philo Fight Club AI",
+      "category": "Voice AI",
+      "description": "Real-time voice debate platform challenging historical philosopher personas over low-latency audio streams.",
       "url": "https://github.com/yohn-maistre/philo-fight-club-ai"
     },
     {
-      "name": "Respiratory-Diseases-Classifier",
-      "category": "Data Science & ML",
-      "description": "Streamlit web app that classifies pulmonary diseases from respiratory sound recordings (.wav).",
+      "name": "BPS Papua Chat",
+      "category": "Generative AI & Data",
+      "description": "Natural language query and visualization interface for official BPS Papua statistical datasets.",
+      "url": "https://github.com/yohn-maistre/bps-data-vis-chat"
+    },
+    {
+      "name": "Respiratory Diseases Classifier",
+      "category": "Machine Learning & Audio",
+      "description": "Acoustic feature extraction and classification app identifying pulmonary conditions from respiratory audio recordings.",
       "url": "https://github.com/yohn-maistre/respiratory-diseases-classifier"
     },
     {
-      "name": "HN-Webhook",
-      "category": "Web & Automation",
-      "description": "Discord webhook for fetching the top + best 10 Hacker News stories.",
-      "url": "https://github.com/yohn-maistre/hn-webhook"
+      "name": "Honai Metro",
+      "category": "Fediverse & Web",
+      "description": "Svelte-based decentralized Fediverse client tailored for Papuan community instances.",
+      "url": "https://github.com/yohn-maistre/honai-metro"
     },
     {
-      "name": "yohn-maistre.github.io",
+      "name": "yose.is-a.dev",
       "category": "Personal",
-      "description": "This portfolio — Astro 5, bilingual, with a voice agent (hi).",
+      "description": "This bilingual portfolio, digital mind garden, media library, and live Gemini 3.8 Live voice companion built with Astro 5, React 19, and UnoCSS.",
       "url": "https://github.com/yohn-maistre/yohn-maistre.github.io"
     }
   ],
@@ -147,7 +207,11 @@
       "title": "My 2-Hour Reddit Rant on God, Now In Blog Form",
       "description": "I spent two hours crafting a magnum opus on the philosophy of religion for a Redditor who promptly got their post deleted. Their loss, your gain. Or something.",
       "date": "2025-10-19",
-      "tags": [],
+      "tags": [
+        "Rants",
+        "Religion",
+        "Culture"
+      ],
       "excerpt": "The Spark of Divine Inspiration (or, a Wasted Afternoon on Reddit) So I spent a good amount of time replying to this post on Reddit, like 2 hours (don't judge). By the time I finished writing though, the post was removed by them mods T-T. Figured I might as well just post it here since it’s a substantial amount of writing I didn't want to just chuck away. Luckily, my browser still kept the cache. --- Here was the post. The Gospel According to u/[deleted] ## Change My View: I dont believe in God because the concept is stupid as fuck The concept of an all loving God who makes flawed and even evil people and sends them to hell…"
     },
     {
@@ -156,7 +220,14 @@
       "title": "Visi Solarpunk untuk Melanesia",
       "description": "Sebuah kerangka kerja untuk ekonomi pasar regeneratif di Melanesia, mengintegrasikan kedaulatan Adat dan teknologi.",
       "date": "2025-10-15",
-      "tags": [],
+      "tags": [
+        "Solarpunk",
+        "Melanesia",
+        "Ekonomi Regeneratif",
+        "Kedaulatan Adat",
+        "Teknologi",
+        "Pasca-Kapitalisme"
+      ],
       "excerpt": "Kerangka Kerja Ekonomi Pasar Regeneratif, Kedaulatan Adat, dan Integrasi Teknologi di Melanesia Abstrak Esai ini menyajikan kerangka kerja sosial-ekonomi yang dirancang untuk menavigasi tantangan besar Antroposen dengan mengusulkan sintesis antara dinamika produktif ekonomi pasar dan prinsip-prinsip keterlekatan ekologis yang melekat dalam Sistem Pengetahuan Adat (IKS). Ia mengemukakan bahwa model kapitalisme global yang berlaku, meskipun merupakan mesin inovasi dan penciptaan kekayaan yang tak tertandingi, menunjukkan kelemahan struktural—terutama eksternalisasi sistematis biaya sosial dan ekologis—yang membuatnya tidak berkelanjutan. Kembali ke model pra-industri bukanlah hal yang layak maupun diinginkan. Alternatif yang diusulkan adalah \"Sintesis Pasar Regeneratif,\" sebuah paradigma yang berupaya menginternalisasi prinsip-prinsip keberlanjutan dan kesetaraan langsung ke dalam logika operasional ekonomi. Dengan mengambil pelajaran dari ekonomi pasar sosial di Skandinavia sebagai preseden yang sukses,…"
     },
     {
@@ -165,7 +236,14 @@
       "title": "Solarpunk Melanesia: A Regenerative Framework",
       "description": "A framework for a regenerative market economy in Melanesia, integrating Indigenous sovereignty and technology.",
       "date": "2025-10-15",
-      "tags": [],
+      "tags": [
+        "Solarpunk",
+        "Melanesia",
+        "Regenerative Economy",
+        "Indigenous Sovereignty",
+        "Technology",
+        "Post-Capitalism"
+      ],
       "excerpt": "A Framework for a Regenerative Market Economy, Indigenous Sovereignty, and Technological Integration in Melanesia Abstract This essay presents a socio-economic framework designed to navigate the profound challenges of the Anthropocene by proposing a synthesis between the productive dynamics of market economies and the principles of ecological embeddedness inherent in Indigenous Knowledge Systems (IKS). It posits that the prevailing model of global capitalism, while an unparalleled engine of innovation and wealth creation, exhibits structural flaws—principally its systematic externalization of social and ecological costs—that render it unsustainable. A simple return to pre-industrial models is neither feasible nor desirable. The alternative proposed is a \"Regenerative Market Synthesis,\" a paradigm that seeks to internalize principles of sustainability and equity directly into the operational logic…"
     }
   ],
