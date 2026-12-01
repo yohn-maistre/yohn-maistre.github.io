@@ -1,41 +1,43 @@
 ---
+import type { Media } from '../../utils/sortMedia.ts'
+import { slugifyMedia } from '../../utils/sortMedia.ts'
 import MediaPreview from './mediapreview.astro'
-import MediaCard from './mediacard.astro'
-
-interface Media {
-  type: string;
-  title: string;
-  score: number;
-  date: string;
-  comment: string;
-  quote: string;
-  cover: string;
-  link: string;
-  recommend: boolean;
-  favorite: boolean;
-  genre: string;
-}
 
 interface Props {
-  media: Media[];
-  title?: string;
+  media: Media[]
+  title?: string
+  shelfId?: string
+  shelfType?: string
 }
 
-const { media, title } = Astro.props;
+const { media, title, shelfId, shelfType } = Astro.props
 ---
 
-<section class='mb-12 w-full'>
-  {title && <h2 class='text-2xl font-bold mb-6 flex justify-center items-center gap-2'>{title}</h2>}
-  
-  <div class='grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4 justify-items-center'>
-    {media.map((item) => {
-      const uniqueId = `${item.type}-${item.title.replace(/\s+/g, '-').toLowerCase()}`;
-      return (
-        <>
-          <MediaPreview media={item} uniqueId={uniqueId} />
-          <MediaCard media={item} uniqueId={uniqueId} />
-        </>
-      );
-    })}
+<div class='mb-9 w-full' data-media-shelf data-shelf-type={shelfType}>
+  {
+    title && (
+      <h3
+        id={shelfId}
+        class='mb-4 mt-6 flex items-baseline gap-2 text-lg font-semibold tracking-tight text-foreground'
+      >
+        <span>{title}</span>
+        <span
+          class='text-xs font-normal text-muted-foreground'
+          data-shelf-count
+          data-total={media.length}
+        >
+          ({media.length})
+        </span>
+      </h3>
+    )
+  }
+
+  <div class='grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-5 lg:grid-cols-6'>
+    {
+      media.map((item, idx) => {
+        const uniqueId = `${item.type}-${slugifyMedia(item.title)}-${idx}`
+        return <MediaPreview media={item} uniqueId={uniqueId} />
+      })
+    }
   </div>
-</section>
+</div>

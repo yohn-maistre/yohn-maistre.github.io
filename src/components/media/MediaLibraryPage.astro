@@ -1,0 +1,311 @@
+---
+import { TOC } from '@yohn-maistre/astro-pure-fork/components/pages'
+import mediaData from '../../../public/media.json' with { type: 'json' }
+import CommonPage from '../../layouts/CommonPage.astro'
+import { resolveMediaItem } from '../../utils/getMediaDetails.ts'
+import { slugifyMedia, type Media } from '../../utils/sortMedia.ts'
+import MediaList from './medialist.astro'
+import MediaModal from './MediaModal.astro'
+
+interface Props {
+  lang?: 'en' | 'id'
+}
+
+const { lang = 'en' } = Astro.props
+const isId = lang === 'id'
+
+const SHELF_LABELS_ID: Record<string, string> = {
+  'Christopher Nolan': 'Christopher Nolan',
+  'Wes Anderson': 'Wes Anderson',
+  'Other films': 'Film lainnya',
+  'Series, Anime & Shorts': 'Serial, Anime & Film Pendek',
+  'Mathematics, physics, complexity and systems': 'Matematika, fisika, kompleksitas, dan sistem',
+  'Game theory, social science and institutions': 'Teori permainan, ilmu sosial, dan institusi',
+  'Indigenous knowledge, anthropology, ecology and political thought':
+    'Pengetahuan adat, antropologi, ekologi, dan pemikiran politik',
+  'Philosophy, religion, psychology and human nature':
+    'Filsafat, agama, psikologi, dan sifat manusia',
+  'Evolution, cognition and media theory': 'Evolusi, kognisi, dan teori media',
+  'Fiction, sci-fi, fantasy and literary classics': 'Fiksi, fiksi ilmiah, fantasi, dan sastra klasik',
+  'Ancient epics and foundational texts': 'Epik kuno dan teks fondasional',
+  "Memoir, autobiography and scientists' lives": 'Memoar, otobiografi, dan biografi ilmuwan'
+}
+
+const labelShelf = (shelf: string) => (isId ? SHELF_LABELS_ID[shelf] || shelf : shelf)
+
+const rawMedia = (mediaData.media ?? []) as Media[]
+const settled = await Promise.allSettled(rawMedia.map((item) => resolveMediaItem(item)))
+const media: Media[] = settled.map((res, i) => (res.status === 'fulfilled' ? res.value : rawMedia[i]))
+
+const movies = media.filter((item) => item.type === 'movie')
+const series = media.filter((item) => item.type === 'series')
+const books = media.filter((item) => item.type === 'book')
+
+const groupByShelf = (items: Media[]) => {
+  const map = new Map<string, Media[]>()
+  for (const item of items) {
+    const key = item.shelf || item.genre || 'Other'
+    const bucket = map.get(key)
+    if (bucket) bucket.push(item)
+    else map.set(key, [item])
+  }
+  return Array.from(map.entries()).map(([shelf, list]) => ({ shelf, list }))
+}
+
+const movieShelves = groupByShelf(movies)
+const bookShelves = groupByShelf(books)
+
+const t = {
+  pageTitle: isId ? 'Film & Buku' : 'Movies & Books',
+  intro: isId
+    ? `Rak tontonan dan bacaan pribadi yang saya catat selama satu dekade terakhir — ${movies.length} film, ${series.length} serial & anime, dan ${books.length} buku. Klik poster atau sampul untuk melihat detailnya.`
+    : `A running shelf of films, series, anime, and books I’ve kept track of over the last decade — ${movies.length} movies, ${series.length} series & shorts, and ${books.length} books. Click any cover for details.`,
+  movies: isId ? 'Film' : 'Movies',
+  series: isId ? 'Serial, Anime & Film Pendek' : 'Series, Anime & Shorts',
+  books: isId ? 'Buku' : 'Books',
+  all: isId ? 'Semua' : 'All',
+  searchPlaceholder: isId
+    ? 'Cari judul, sutradara, penulis, atau rak…'
+    : 'Filter by title, director, author, or shelf…',
+  clearSearch: isId ? 'Hapus pencarian' : 'Clear search',
+  tplAll: isId ? '{total} judul' : '{total} titles',
+  tplFiltered: isId ? 'Menampilkan {visible} dari {total}' : 'Showing {visible} of {total}',
+  emptyTitle: isId ? 'Tidak ada judul yang cocok' : 'No matching titles',
+  emptyHint: isId
+    ? 'Coba kata kunci lain atau pilih kategori lain.'
+    : 'Try another keyword or switch category.',
+  reset: isId ? 'Reset filter' : 'Reset filter'
+}
+
+const headings: { depth: number; slug: string; text: string }[] = []
+
+if (movies.length > 0) {
+  headings.push({ depth: 2, slug: 'movies', text: t.movies })
+  for (const { shelf } of movieShelves) {
+    headings.push({
+      depth: 3,
+      slug: `movies-${slugifyMedia(shelf)}`,
+      text: labelShelf(shelf)
+    })
+  }
+}
+
+if (series.length > 0) {
+  headings.push({ depth: 2, slug: 'series', text: t.series })
+}
+
+if (books.length > 0) {
+  headings.push({ depth: 2, slug: 'books', text: t.books })
+  for (const { shelf } of bookShelves) {
+    headings.push({
+      depth: 3,
+      slug: `books-${slugifyMedia(shelf)}`,
+      text: labelShelf(shelf)
+    })
+  }
+}
+---
+
+<CommonPage title={t.pageTitle} headings={headings}>
+  <TOC headings={headings} slot='sidebar' />
+
+  <p class='mt-0 text-sm leading-relaxed text-muted-foreground sm:text-base'>
+    {t.intro}
+  </p>
+
+  <!-- Interactive category pills & live search -->
+  <div
+    id='media-filter-controls'
+    class='not-prose my-6 space-y-3 rounded-2xl border border-border/80 bg-muted/30 p-3.5 sm:p-4'
+  >
+    <div class='flex flex-wrap items-center gap-2'>
+      <button
+        type='button'
+        data-filter-type='all'
+        data-active='true'
+        aria-pressed='true'
+        class='media-filter-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground data-[active=true]:border-primary/40 data-[active=true]:bg-primary/10 data-[active=true]:text-primary sm:text-sm'
+      >
+        <span>{t.all}</span>
+        <span class='text-[11px] opacity-75'>{media.length}</span>
+      </button>
+
+      {
+        movies.length > 0 && (
+          <button
+            type='button'
+            data-filter-type='movie'
+            data-active='false'
+            aria-pressed='false'
+            class='media-filter-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground data-[active=true]:border-primary/40 data-[active=true]:bg-primary/10 data-[active=true]:text-primary sm:text-sm'
+          >
+            <span>{t.movies}</span>
+            <span class='text-[11px] opacity-75'>{movies.length}</span>
+          </button>
+        )
+      }
+
+      {
+        series.length > 0 && (
+          <button
+            type='button'
+            data-filter-type='series'
+            data-active='false'
+            aria-pressed='false'
+            class='media-filter-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground data-[active=true]:border-primary/40 data-[active=true]:bg-primary/10 data-[active=true]:text-primary sm:text-sm'
+          >
+            <span>{t.series}</span>
+            <span class='text-[11px] opacity-75'>{series.length}</span>
+          </button>
+        )
+      }
+
+      {
+        books.length > 0 && (
+          <button
+            type='button'
+            data-filter-type='book'
+            data-active='false'
+            aria-pressed='false'
+            class='media-filter-pill inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:text-foreground data-[active=true]:border-primary/40 data-[active=true]:bg-primary/10 data-[active=true]:text-primary sm:text-sm'
+          >
+            <span>{t.books}</span>
+            <span class='text-[11px] opacity-75'>{books.length}</span>
+          </button>
+        )
+      }
+    </div>
+
+    <div class='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
+      <div class='relative flex-1'>
+        <svg
+          class='pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground'
+          viewBox='0 0 24 24'
+          fill='none'
+          stroke='currentColor'
+          stroke-width='2'
+          aria-hidden='true'
+        >
+          <circle cx='11' cy='11' r='8'></circle>
+          <path stroke-linecap='round' d='m21 21-4.3-4.3'></path>
+        </svg>
+        <input
+          type='text'
+          role='searchbox'
+          data-media-search
+          placeholder={t.searchPlaceholder}
+          autocomplete='off'
+          class='w-full rounded-xl border border-border bg-background py-2 pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground/75 focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/20'
+        />
+        <button
+          type='button'
+          data-media-clear
+          aria-label={t.clearSearch}
+          class='absolute right-2.5 top-1/2 hidden size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground'
+        >
+          ✕
+        </button>
+      </div>
+      <span
+        id='media-filter-status'
+        data-tpl-all={t.tplAll}
+        data-tpl-filtered={t.tplFiltered}
+        class='shrink-0 text-xs font-medium text-muted-foreground sm:px-2'
+      >
+        {t.tplAll.replace('{total}', String(media.length))}
+      </span>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div
+    id='media-empty-state'
+    class='not-prose my-12 hidden flex-col items-center justify-center rounded-2xl border border-dashed border-border py-12 text-center'
+  >
+    <p class='text-base font-semibold text-foreground'>{t.emptyTitle}</p>
+    <p class='mt-1 text-sm text-muted-foreground'>{t.emptyHint}</p>
+    <button
+      type='button'
+      id='media-reset-filter'
+      class='mt-4 cursor-pointer rounded-xl border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition hover:bg-primary/20'
+    >
+      {t.reset}
+    </button>
+  </div>
+
+  <!-- Movies -->
+  {
+    movies.length > 0 && (
+      <section data-media-section='movie' class='not-prose mt-8'>
+        <h2
+          id='movies'
+          class='mb-2 border-b border-border/70 pb-2 text-2xl font-bold tracking-tight text-foreground'
+        >
+          {t.movies}
+          <span class='ml-2 text-sm font-normal text-muted-foreground'>({movies.length})</span>
+        </h2>
+
+        {movieShelves.map(({ shelf, list }) => (
+          <MediaList
+            media={list}
+            title={labelShelf(shelf)}
+            shelfId={`movies-${slugifyMedia(shelf)}`}
+            shelfType='movie'
+          />
+        ))}
+      </section>
+    )
+  }
+
+  <!-- Series, Anime & Shorts -->
+  {
+    series.length > 0 && (
+      <section data-media-section='series' class='not-prose mt-10'>
+        <h2
+          id='series'
+          class='mb-4 border-b border-border/70 pb-2 text-2xl font-bold tracking-tight text-foreground'
+        >
+          {t.series}
+          <span class='ml-2 text-sm font-normal text-muted-foreground'>({series.length})</span>
+        </h2>
+
+        <MediaList media={series} shelfType='series' />
+      </section>
+    )
+  }
+
+  <!-- Books -->
+  {
+    books.length > 0 && (
+      <section data-media-section='book' class='not-prose mt-10'>
+        <h2
+          id='books'
+          class='mb-2 border-b border-border/70 pb-2 text-2xl font-bold tracking-tight text-foreground'
+        >
+          {t.books}
+          <span class='ml-2 text-sm font-normal text-muted-foreground'>({books.length})</span>
+        </h2>
+
+        {bookShelves.map(({ shelf, list }) => (
+          <MediaList
+            media={list}
+            title={labelShelf(shelf)}
+            shelfId={`books-${slugifyMedia(shelf)}`}
+            shelfType='book'
+          />
+        ))}
+      </section>
+    )
+  }
+
+  <MediaModal lang={lang} />
+</CommonPage>
+
+<script>
+  import { initMediaInteractions } from '../../utils/mediaInteraction.ts'
+
+  document.addEventListener('astro:page-load', () => {
+    initMediaInteractions()
+  })
+  initMediaInteractions()
+</script>

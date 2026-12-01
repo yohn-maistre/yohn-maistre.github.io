@@ -9,37 +9,45 @@ interface Props {
 const { media, uniqueId } = Astro.props;
 ---
 
-<dialog id={uniqueId} class='media-dialog fixed inset-0 z-50 m-auto max-w-3xl w-[90vw] max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg shadow-2xl overflow-hidden'>
+<dialog id={uniqueId} class='media-dialog fixed inset-0 z-50 m-auto max-w-3xl w-[90vw] max-h-[90vh] bg-background text-foreground rounded-2xl border border-border shadow-2xl overflow-hidden'>
   <div class='p-6'>
-    <div class='aspect-[2/3] w-[40%] sm:w-[20%] mx-auto overflow-hidden rounded-lg shadow-md mb-3 mt-2'>
+    <div class='aspect-[2/3] w-[40%] sm:w-[22%] mx-auto overflow-hidden rounded-xl border border-border/60 bg-muted shadow-md mb-3 mt-2'>
       {media.cover ? (
-        <img 
-          src={media.cover} 
-          alt={media.title} 
+        <img
+          src={media.cover}
+          alt={media.title}
           class='h-full w-full object-cover'
+          loading='lazy'
           decoding='async'
-          onerror="this.onerror=null; this.src='/cover/b1.png';"
+          referrerpolicy='no-referrer'
+          onerror="this.style.display='none';"
         />
       ) : (
-        <div class="h-full w-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-          <p class="text-gray-500 dark:text-gray-400 text-sm">No cover available</p>
+        <div class='h-full w-full flex items-center justify-center p-3 text-center'>
+          <p class='text-muted-foreground text-xs font-medium'>{media.title}</p>
         </div>
       )}
     </div>
     <div class='flex flex-col items-center justify-between w-full'>
-      <div class='w-full max-w-2xl max-h-[60vh] overflow-y-auto px-4 md:px-0 pb-8'>
-        <div class='flex items-center justify-center mb-2'>
+      <div class='w-full max-w-2xl max-h-[60vh] overflow-y-auto px-4 md:px-0 pb-6'>
+        <div class='flex items-center justify-center gap-2 mb-2'>
           <h3 class='text-2xl font-bold text-foreground'>{media.title}</h3>
-          <span class='bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100 px-2 py-1 rounded-md text-sm font-bold ml-2'>
-            {media.score}
-          </span>
+          {media.score && (
+            <span class='bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100 px-2 py-0.5 rounded-md text-sm font-bold'>
+              {media.score}
+            </span>
+          )}
         </div>
-        <p class='text-sm text-muted-foreground mb-4 text-center'>
-          {media.date}
-        </p>
-        <div class='prose dark:prose-invert mb-6 text-justify'>
-          <p>{media.comment}</p>
-        </div>
+        {(media.creator || media.author || media.year || media.date) && (
+          <p class='text-sm text-muted-foreground mb-4 text-center'>
+            {[media.creator || media.author, media.year || media.date].filter(Boolean).join(' · ')}
+          </p>
+        )}
+        {media.comment && (
+          <div class='prose dark:prose-invert mb-6 text-justify'>
+            <p>{media.comment}</p>
+          </div>
+        )}
         {media.quote && (
           <blockquote class='border-l-4 border-amber-500 pl-4 text-muted-foreground my-4 text-justify'>
             {media.quote}
@@ -47,40 +55,16 @@ const { media, uniqueId } = Astro.props;
         )}
       </div>
       {media.link && (
-        <Button href={media.link} target='_blank' variant='button' class='self-center mt-4'>
+        <Button href={media.link} target='_blank' variant='button' class='self-center mt-2'>
           <Icon name='link' class='mr-2 h-4 w-4' />
-            View review
+          More info
         </Button>
       )}
     </div>
   </div>
   <div class='absolute top-4 right-4'>
-    <button class='close-dialog text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus:ring-0' aria-label='Close dialog'>
+    <button type='button' class='close-dialog text-muted-foreground hover:text-foreground focus:outline-none' aria-label='Close dialog'>
       ✕
     </button>
   </div>
 </dialog>
-
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Get all dialogs
-    const dialogs = document.querySelectorAll('.media-dialog');
-    
-    dialogs.forEach(dialog => {
-      const closeBtn = dialog.querySelector('.close-dialog');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          dialog.close();
-        });
-      }
-      
-      // Close when clicking outside the dialog
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) {
-          dialog.close();
-        }
-      });
-    });
-  });
-</script>
