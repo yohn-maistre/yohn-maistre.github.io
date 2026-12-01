@@ -13,6 +13,8 @@ social.rss = {
 }
 
 const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
+const isIndonesian = Astro.url.pathname === '/id' || Astro.url.pathname.startsWith('/id/')
+const resumeHref = isIndonesian ? '/id/resume' : '/resume'
 ---
 
 <footer class='mx-auto mb-5 mt-16 w-full'>
@@ -37,19 +39,22 @@ const footerLink1 = footerConf.links?.filter(({ pos }) => pos === 1) || []
           )
         }
         {/* Position 2 */}
-        <div>
-          {config.footer.year}
-          {config.author}
+        <div class='flex flex-wrap items-center justify-center gap-x-2'>
+          <span>
+            {config.footer.year} {config.author}
+          </span>
+          <span aria-hidden='true'>·</span>
+          <a href={resumeHref}>Resume</a>
           {
             footerConf.links && footerConf.links.length > 0 && (
               <>
-                &
+                <span aria-hidden='true'>·</span>
                 <span>
                   {footerConf.links
                     .filter(({ pos }) => pos === 2)
                     .map(({ title, link, style }) => (
                       <span>
-                        <a href={link} target='_blank' class={style}>
+                        <a href={link} class={style}>
                           {title}
                         </a>
                       </span>
