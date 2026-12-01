@@ -52,7 +52,8 @@ const tabsProcessor = rehype()
   .data('settings', { fragment: true })
   .use(function tabs() {
     return (tree: Element, file) => {
-      file.data.panels = []
+      const panels: Panel[] = []
+      file.data.panels = panels
       let isFirst = true
       visit(tree, 'element', (node) => {
         if (node.tagName !== TabItemTagname || !node.properties) {
@@ -65,7 +66,7 @@ const tabsProcessor = rehype()
           ...ids,
           label: String(dataLabel)
         }
-        file.data.panels.push(panel)
+        panels.push(panel)
 
         // Remove `<TabItem>` props
         delete node.properties.dataLabel

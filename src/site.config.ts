@@ -107,19 +107,13 @@ export const integ: IntegrationUserConfig = {
   // See: https://@yohn-maistre/astro-pure-fork.js.org/docs/integrations/links
   links: {
     // Friend logbook
-    logbook: [
-      { date: '2025-03-16', content: 'Is there a leakage?' },
-      { date: '2025-03-16', content: 'A leakage of what?' },
-      { date: '2025-03-16', content: 'I have a full seat of water, like, full of water!' },
-      { date: '2025-03-16', content: 'Must be the water.' },
-      { date: '2025-03-16', content: "Let's add that to the words of wisdom." }
-    ],
+    logbook: [],
     // Yourself link info
     applyTip: [
       { name: 'Name', val: theme.title },
-      { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://@yohn-maistre/astro-pure-fork.js.org/' },
-      { name: 'Avatar', val: 'https://@yohn-maistre/astro-pure-fork.js.org/favicon/favicon.ico' }
+      { name: 'Desc', val: theme.description || 'Field notes, GMT +9' },
+      { name: 'Link', val: 'https://yose.is-a.dev/' },
+      { name: 'Avatar', val: 'https://yose.is-a.dev/favicon/favicon.ico' }
     ]
   },
   // Enable page search function

@@ -61,16 +61,29 @@ export function LanguageToggle() {
       basePath = basePath.replace(/\/$/, '');
     }
     
-    // Check if this page exists in Indonesian
-    // Known Indonesian pages - all main pages now exist
-    const indonesianPages = ['/', '/archives', '/blog', '/mind-garden', '/tags', '/about', '/projects', '/media', '/links', '/search'];
-    
+    // Known Indonesian pages and localized sub-route prefixes
+    const indonesianPages = ['/', '/archives', '/blog', '/mind-garden', '/tags', '/about', '/projects', '/media', '/links', '/search', '/resume'];
+    const indonesianPrefixes = ['/tags/', '/archives/'];
+    const hasIndonesianPage =
+      indonesianPages.includes(basePath) ||
+      indonesianPrefixes.some((prefix) => basePath.startsWith(prefix));
+
     // If switching to Indonesian and page doesn't exist, fallback to homepage
-    if (targetLocale !== defaultLocale && !indonesianPages.includes(basePath)) {
+    if (targetLocale !== defaultLocale && !hasIndonesianPage) {
       return getLocalizedPath('/', targetLocale, defaultLocale);
     }
-    
+
     return getLocalizedPath(basePath, targetLocale, defaultLocale);
+  };
+
+  const switchLanguage = (targetLocale: string) => {
+    const nextUrl = getLocalizedUrl(targetLocale);
+    const astroNav = (window as unknown as { __astroNavigate?: (path: string) => void }).__astroNavigate;
+    if (typeof astroNav === 'function') {
+      astroNav(nextUrl);
+    } else {
+      window.location.href = nextUrl;
+    }
   };
 
   return (
@@ -85,7 +98,7 @@ export function LanguageToggle() {
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => (window.location.href = getLocalizedUrl(lang.code))}
+            onClick={() => switchLanguage(lang.code)}
           >
             {lang.name}
           </DropdownMenuItem>

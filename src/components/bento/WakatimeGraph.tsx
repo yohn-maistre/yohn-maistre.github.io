@@ -88,7 +88,10 @@ const WakatimeGraph = ({ omitLanguages = [] }: Props) => {
         <circle cx="-18" cy="0" r="14" fill="#1A1A1A" />
         <foreignObject width={16} height={16} x={-26} y={-8}>
           {icon ? (
-            React.cloneElement(icon as React.ReactElement, { size: 16, color: '#E9D3B6' })
+            React.cloneElement(
+              icon as React.ReactElement<{ size?: number; color?: string }>,
+              { size: 16, color: '#E9D3B6' }
+            )
           ) : (
             <text
               x={8}

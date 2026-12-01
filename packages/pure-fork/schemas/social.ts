@@ -30,6 +30,8 @@ export const SocialLinksSchema = () =>
           tiktok: 'TikTok',
           weibo: 'Weibo',
           steam: 'Steam',
+          threads: 'Threads',
+          linkedin: 'LinkedIn',
           bilibili: 'Bilibili',
           zhihu: 'Zhihu',
           coolapk: 'Coolapk',

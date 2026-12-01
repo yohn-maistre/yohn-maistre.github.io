@@ -17,7 +17,7 @@ const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
   '/src/content/mind-garden/**/*.{jpeg,jpg,png,gif,avif.webp}' // add more image formats if needed
 )
 
-const renderContent = async (post: CollectionEntry<'docs'>, site: URL) => {
+const renderContent = async (post: CollectionEntry<'mind-garden'>, site: URL) => {
   // Replace image links with the correct path
   function remarkReplaceImageLink() {
     /**

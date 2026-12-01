@@ -11,8 +11,9 @@
 
 import { readdir, stat } from 'node:fs/promises'
 import { join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const ROOT = join(import.meta.dir, '..')
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const COLLECTIONS = ['blog', 'mind-garden'] as const
 
 type Entry = { collection: string; locale: 'en' | 'id'; slug: string }
