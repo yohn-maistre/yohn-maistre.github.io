@@ -112,11 +112,12 @@ function extractMainText(maxWords: number, fromHeading?: string): string {
 }
 
 function toggleLocale(pathname: string): { next: string; newLang: 'en' | 'id' } {
-  if (pathname.startsWith('/id')) {
-    const stripped = pathname.replace(/^\/id/, '') || '/'
+  const clean = pathname.replace(/\/$/, '') || '/'
+  if (clean === '/id' || clean.startsWith('/id/')) {
+    const stripped = clean.replace(/^\/id/, '') || '/'
     return { next: stripped, newLang: 'en' }
   }
-  return { next: '/id' + pathname, newLang: 'id' }
+  return { next: clean === '/' ? '/id' : `/id${clean}`, newLang: 'id' }
 }
 
 function isAllowedExternal(url: string): boolean {
@@ -127,9 +128,14 @@ function isAllowedExternal(url: string): boolean {
       'x.com',
       'twitter.com',
       'threads.net',
+      'linkedin.com',
       'open.spotify.com',
       't.me',
       'steamcommunity.com',
+      'etnos.space',
+      'detak-detik.pages.dev',
+      'aksara-core-preview.pages.dev',
+      'nonafiksi.pages.dev',
       'abstraksi.io',
       'abstraksi.id',
       'yose.is-a.dev'
@@ -140,19 +146,10 @@ function isAllowedExternal(url: string): boolean {
   }
 }
 
-/**
- * Routes the navigate tool will execute. Blocks Aksara from inventing
- * URLs (e.g. /blog/cargo-cult-…) and dropping the visitor on a 404.
- *
- * Static routes: exact-match.
- * Dynamic routes: match the prefix and let the dispatcher accept the slug
- * verbatim — but only if the slug came from a search_content hit (we
- * record those server-side here per session).
- */
 const STATIC_ROUTES = new Set<string>([
   '/',
-  '/id/',
   '/id',
+  '/id/',
   '/blog',
   '/id/blog',
   '/projects',
@@ -161,20 +158,31 @@ const STATIC_ROUTES = new Set<string>([
   '/id/mind-garden',
   '/about',
   '/id/about',
+  '/resume',
+  '/id/resume',
   '/search',
+  '/id/search',
   '/archives',
+  '/id/archives',
   '/links',
+  '/id/links',
   '/media',
-  '/tags'
+  '/id/media',
+  '/tags',
+  '/id/tags'
 ])
 
-const DYNAMIC_PREFIXES = ['/blog/', '/id/blog/', '/mind-garden/', '/id/mind-garden/', '/tags/', '/archives/']
+const DYNAMIC_PREFIXES = [
+  '/blog/',
+  '/id/blog/',
+  '/mind-garden/',
+  '/id/mind-garden/',
+  '/tags/',
+  '/id/tags/',
+  '/archives/',
+  '/id/archives/'
+]
 
-/**
- * Slugs that came back from a search_content call this session. Aksara
- * can navigate to them because we know they exist. Pruned on disconnect
- * via tools.ts module reload — fine for the v1.
- */
 const knownSlugs = new Set<string>()
 
 export function registerKnownSlugs(urls: string[]): void {
@@ -182,18 +190,12 @@ export function registerKnownSlugs(urls: string[]): void {
 }
 
 function isAllowedRoute(route: string): boolean {
-  // Strip query/hash for the check; we re-apply them on the navigation call.
   const clean = route.split('?')[0].split('#')[0]
   if (STATIC_ROUTES.has(clean)) return true
-  // Trailing-slash-tolerant exact match.
   if (clean.endsWith('/') && STATIC_ROUTES.has(clean.slice(0, -1))) return true
-  // Search-returned slugs are pre-validated.
   if (knownSlugs.has(clean) || knownSlugs.has(clean.replace(/\/$/, ''))) return true
-  // Allow same-prefix dynamic routes only if we have at least one slug
-  // for that section already (rough heuristic — prevents free invention).
   for (const prefix of DYNAMIC_PREFIXES) {
     if (clean.startsWith(prefix)) {
-      // Check if any known slug shares this prefix.
       for (const slug of knownSlugs) {
         if (slug.startsWith(prefix)) return true
       }
@@ -208,8 +210,6 @@ export const tools = {
     schema: NavigateSchema,
     handler: ({ route }, ctx) => {
       if (!isAllowedRoute(route)) {
-        // Don't 404 the visitor. Hand back a structured error so Aksara
-        // can apologize gracefully instead of dropping them on a dead URL.
         return {
           ok: false,
           reason: 'unknown route — call search_content first if you need a specific post',
@@ -217,6 +217,7 @@ export const tools = {
         }
       }
       ctx.navigate(route)
+      ctx.toast?.(ctx.lang === 'id' ? `Membuka ${route}` : `Opening ${route}`)
       return { ok: true, currentPath: route }
     }
   } satisfies ToolDef<typeof NavigateSchema>,
@@ -319,12 +320,12 @@ export const AKSARA_GEMINI_TOOLS = [
         name: 'navigate',
         description:
           "Navigate the visitor to a page on the site. Only call with routes you KNOW exist:\n" +
-          " • Section roots: '/', '/id/', '/blog', '/id/blog', '/projects', '/id/projects', " +
-          "'/mind-garden', '/id/mind-garden', '/about', '/id/about', '/search', '/archives'\n" +
+          " • Section roots: '/', '/id', '/blog', '/id/blog', '/projects', '/id/projects', " +
+          "'/mind-garden', '/id/mind-garden', '/media', '/id/media', '/about', '/id/about', " +
+          "'/resume', '/id/resume', '/search', '/id/search', '/archives', '/id/archives'\n" +
           " • Specific posts: ONLY URLs returned by a previous search_content call. " +
-          "Do NOT invent post slugs — if the visitor asks to read a specific post, call " +
-          "search_content first, then navigate with the exact URL from a hit.\n" +
-          "If the route is rejected, apologize and offer to search instead.",
+          "Do NOT invent post slugs — call search_content first, then navigate with the exact URL.\n" +
+          "If a route is rejected, apologize and offer to search instead.",
         parameters: {
           type: 'OBJECT',
           properties: { route: { type: 'STRING', description: 'Path like /blog or a URL returned by search_content' } },
@@ -386,7 +387,8 @@ export const AKSARA_GEMINI_TOOLS = [
         name: 'open_link',
         description:
           "Open an external URL in a new tab. Only use for Yose's allowlisted hosts: github.com, " +
-          "x.com, threads.net, open.spotify.com, t.me, steamcommunity.com, abstraksi.{io,id}, " +
+          "linkedin.com, x.com, threads.net, open.spotify.com, t.me, steamcommunity.com, " +
+          "etnos.space, detak-detik.pages.dev, aksara-core-preview.pages.dev, nonafiksi.pages.dev, " +
           "yose.is-a.dev. Provide a short reason; the UI shows it as a toast.",
         parameters: {
           type: 'OBJECT',

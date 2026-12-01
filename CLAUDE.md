@@ -25,7 +25,7 @@ Personal portfolio + blog for Yose (`yohn-maistre`). Astro 5 static site → Git
 ## Voice agent (Aksara) — how it works
 - **State**: module-level singleton `src/lib/voice/voice-store.ts` owns the one `GeminiLiveClient` + WS + a 7-state machine. Lives OUTSIDE React so it survives Astro `ClientRouter` page swaps. Both surfaces subscribe via `useVoiceStore()` (`useSyncExternalStore`).
 - **Client**: `src/lib/voice/gemini-live-client.ts` — WS to Gemini Live, mic→PCM16 worklet (`public/voice/pcm-worklet.js`), 24kHz playback, tool dispatch, session caps.
-- **Model**: `gemini-3.1-flash-live-preview` (`system-prompt.ts:1`), voice `Aoede`. Audio: 16kHz PCM in / 24kHz PCM out (matches Google's spec exactly — don't change).
+- **Model**: `gemini-3.8-live` (`system-prompt.ts:1`), voice `Aoede`. Audio: 16kHz PCM in / 24kHz PCM out (matches Google's spec; omit `speechConfig.languageCode` on native-audio models).
 - **Tools** (`tools.ts`): navigate / search_content / scroll_to / read_aloud / switch_language / open_link / play_music / search_movies_tv. Whitelisted + Zod-validated.
 - **Persona**: `system-prompt.ts` IS the product spec — Aksara speaks AS Yose, bilingual ID/EN, refuses off-scope requests.
 - **Caps**: wind-down 150s, hard cutoff 180s (`gemini-live-client.ts:81-82`) — self-imposed and arbitrary.

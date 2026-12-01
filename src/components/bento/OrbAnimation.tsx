@@ -215,13 +215,19 @@ export default function OrbAnimation({ state, audioTrack, onConnect }: OrbAnimat
       });
     };
 
-    // Initial paint.
-    applyPalette(PALETTES.idle);
+    // Initial paint — track active palette key so we only repaint the 169
+    // particles when state actually changes (avoids 2,500+ style writes/sec).
+    let lastPalette: Palette = PALETTES.idle;
+    applyPalette(lastPalette);
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let loadingPulseInterval: any = null;
 
     const startLoadingPulse = () => {
-      if (loadingPulseInterval) return;
+      if (loadingPulseInterval || prefersReducedMotion) return;
       pulse(true);
       loadingPulseInterval = setInterval(() => pulse(true), 500);
     };
@@ -243,8 +249,13 @@ export default function OrbAnimation({ state, audioTrack, onConnect }: OrbAnimat
           currentState === 'thinking' ||
           currentState === 'speaking';
 
-        // Update colors based on state (smoothly via per-particle palette).
-        applyPalette(paletteFor(currentState));
+        const nextPalette = paletteFor(currentState);
+        if (nextPalette !== lastPalette) {
+          lastPalette = nextPalette;
+          applyPalette(nextPalette);
+        }
+
+        if (prefersReducedMotion) return;
 
         // Voice reactivity for speaking state.
         let audioModifier = 1;
@@ -264,26 +275,17 @@ export default function OrbAnimation({ state, audioTrack, onConnect }: OrbAnimat
           });
         }
 
-        // Connecting → start the fast-pulse loop. Anything else → stop it.
         if (isConnecting) startLoadingPulse();
         else stopLoadingPulse();
 
-        // Position handling. Active + connecting + sleeping pause the
-        // auto-move and smoothly decay the cursor toward (0, 0) so the orb
-        // re-centres no matter where the user clicked. Idle resumes the
-        // organic auto-move + cursor-follow.
         if (isConnecting || isActive || currentState === 'sleeping') {
           if (!autoMove.paused) autoMove.pause();
-          // 0.86 per 15-FPS tick → ~80% decayed in 1s, fully centred in ~2.5s.
           cursor.x *= 0.86;
           cursor.y *= 0.86;
         } else {
           if (autoMove.paused) autoMove.play();
         }
 
-        // Always animate to the (possibly-decaying) cursor — gives us a
-        // smooth interpolation in both directions without the "snap to grid"
-        // glitch that used to happen on click.
         animate(particuleEls, {
           x: cursor.x,
           y: cursor.y,
@@ -406,7 +408,10 @@ export default function OrbAnimation({ state, audioTrack, onConnect }: OrbAnimat
   return (
     <div
       ref={containerRef}
-      className='absolute inset-0 flex items-center justify-center overflow-hidden cursor-pointer'
+      role='button'
+      tabIndex={state === 'sleeping' ? -1 : 0}
+      aria-label='Aksara voice companion'
+      className='absolute inset-0 flex items-center justify-center overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset'
       style={{
         background: isSleeping
           ? 'linear-gradient(135deg, #243845 0%, #2c4a52 50%, #243845 100%)'
@@ -418,6 +423,12 @@ export default function OrbAnimation({ state, audioTrack, onConnect }: OrbAnimat
         transition: 'background 600ms ease-in-out'
       }}
       onClick={handleClick}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
     >
       <style>{`
         @keyframes gradientShift {

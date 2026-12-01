@@ -1,11 +1,6 @@
 /*
- * Builds public/voice/search-index.json — a BM25-only content index for
- * Aksara's `search_content` tool. v1 ships without precomputed
- * embeddings (the runtime is keyword-strong); embeddings can be folded
- * in via a follow-up that adds a build-time `text-embedding-005` pass
- * once a Gemini API key is available at build time.
- *
- * Runs before `astro build` (see package.json#scripts.build).
+ * Builds public/voice/search-index.json — a BM25 content index for
+ * Aksara's `search_content` tool. Runs before `astro build`.
  */
 
 import { readdir, readFile, mkdir, writeFile } from 'node:fs/promises'
@@ -38,12 +33,29 @@ function parseFrontmatter(raw: string): { data: Record<string, unknown>; content
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/)
   if (!m) return { data: {}, content: raw }
   const data: Record<string, unknown> = {}
+  let activeArrayKey: string | null = null
+
   for (const line of m[1].split(/\r?\n/)) {
+    const arrayItem = line.match(/^\s+-\s+(.+)$/)
+    if (arrayItem && activeArrayKey) {
+      const list = (data[activeArrayKey] as string[]) ?? []
+      list.push(arrayItem[1].trim().replace(/^['"]|['"]$/g, ''))
+      data[activeArrayKey] = list
+      continue
+    }
     const idx = line.indexOf(':')
-    if (idx <= 0) continue
+    if (idx <= 0) {
+      activeArrayKey = null
+      continue
+    }
     const key = line.slice(0, idx).trim()
     const rawVal = line.slice(idx + 1).trim()
-    if (!rawVal) continue
+    if (!rawVal) {
+      data[key] = []
+      activeArrayKey = key
+      continue
+    }
+    activeArrayKey = null
     if (rawVal.startsWith('[') && rawVal.endsWith(']')) {
       data[key] = rawVal
         .slice(1, -1)
@@ -120,77 +132,117 @@ async function loadEntries(baseDir: string, kind: 'blog' | 'garden'): Promise<Do
   return docs
 }
 
-// Curated project list — these aren't files on disk so we hand-author them.
-// Same data as scripts/build-aksara-context.ts (kept in sync by humans for now).
 const PROJECT_DOCS: Doc[] = [
   {
-    id: 'project:en:aksara',
+    id: 'project:en:etnos',
     kind: 'project',
     lang: 'en',
-    slug: 'aksara',
-    title: 'Aksara — autonomous AI agent platform',
+    slug: 'etnos',
+    title: 'ETNOS — community knowledge platform for Tanah Papua',
     description:
-      'Autonomous AI agent platform providing on-demand digital experts for complex cognitive tasks.',
-    tags: ['voice', 'ai', 'agents'],
-    url: 'https://github.com/yohn-maistre/aksara',
+      'Open-source AT Protocol community platform turning conversation, voice notes, and 3D captures into community-reviewed Kamus and Ensiklopedia.',
+    tags: ['papua', 'atproto', 'svelte', 'cloudflare', 'languages', 'abstraksi'],
+    url: '/projects',
     summary:
-      'Autonomous AI agent platform providing on-demand digital experts for complex cognitive tasks. The voice agent on this site is itself a slice of this larger project.',
-    body:
-      'Aksara is Yose\'s autonomous AI agent platform providing on-demand digital experts to handle complex cognitive tasks. AI agents, orchestration, voice, Abstraksi, Papua.'
+      'Open-source community platform at etnos.space built on AT Protocol: posts, voice notes, 3D captures, Kamus, Ensiklopedia, and a human-reviewed AI librarian.',
+    body: 'ETNOS etnos.space Tanah Papua AT Protocol Svelte 5 Cloudflare Workers Durable Objects Kamus Ensiklopedia Aksara librarian Abstraksi Indigenous language preservation.'
   },
   {
-    id: 'project:en:philo-fight-club-ai',
+    id: 'project:en:aksara-core',
     kind: 'project',
     lang: 'en',
-    slug: 'philo-fight-club-ai',
-    title: 'Philo-Fight-Club-AI — voice debate with philosophers',
+    slug: 'aksara-core',
+    title: 'Aksara Core — local-first sovereign AI workspace',
     description:
-      'Voice-interactive debate platform where you challenge history\'s greatest philosophers through real-time AI conversations.',
-    tags: ['voice', 'ai', 'philosophy'],
-    url: 'https://github.com/yohn-maistre/philo-fight-club-ai',
+      'Local-first AI workspace and institutional runtime built with Rust, SQLite, Mastra, React 19, and Tauri 2.',
+    tags: ['agents', 'rust', 'local-first', 'mastra', 'tauri', 'ai'],
+    url: '/projects',
     summary:
-      'Voice-interactive debate platform where you challenge history\'s greatest philosophers through real-time AI conversations.',
-    body:
-      'A voice-interactive debate platform where you challenge history\'s greatest philosophical minds through real-time AI conversations.'
+      'Local-first sovereign AI workspace combining a Rust/SQLite kernel, Mastra durable agent runtime, LongMemory, and Reading Room workbench.',
+    body: 'Aksara Core Rust SQLite Mastra React 19 Tauri 2 LongMemory local-first sovereign AI workspace Abstraksi piloted in Kabupaten Jayapura UMKM office.'
   },
   {
-    id: 'project:en:respiratory-diseases-classifier',
+    id: 'project:en:klerk',
     kind: 'project',
     lang: 'en',
-    slug: 'respiratory-diseases-classifier',
-    title: 'Respiratory Diseases Classifier — Streamlit app',
+    slug: 'klerk',
+    title: 'Klerk — project operating memory, relay & document intelligence',
     description:
-      'Streamlit web app that classifies pulmonary diseases from respiratory sound recordings (.wav).',
-    tags: ['ml', 'audio', 'health'],
-    url: 'https://github.com/yohn-maistre/respiratory-diseases-classifier',
+      'Source-first project operating memory, Slack/Mattermost bilingual relay, and hybrid-retrieval Google Drive document assistant.',
+    tags: ['rag', 'langgraph', 'pydanticai', 'lancedb', 'nextjs', 'fastapi'],
+    url: '/projects',
     summary:
-      'Streamlit web app that classifies pulmonary diseases from respiratory sound recordings (.wav).',
-    body:
-      'Streamlit ML web app classifying pulmonary diseases from respiratory sound wav recordings. Audio ML, Python.'
+      'Source-first project operating memory and bilingual translation relay, alongside hybrid BGE-M3 + BM25 + ColBERT Google Drive document intelligence.',
+    body: 'Klerk operating memory Flue Next.js FastAPI Slack Mattermost relay document-intelligence-assistant Google Drive LangGraph PydanticAI LanceDB BGE-M3 ColBERT grounded citations.'
   },
   {
-    id: 'project:en:hn-webhook',
+    id: 'project:en:detak-detik',
     kind: 'project',
     lang: 'en',
-    slug: 'hn-webhook',
-    title: 'HN-Webhook',
-    description: 'Discord webhook for the top + best 10 Hacker News stories.',
-    tags: ['web', 'automation', 'discord'],
-    url: 'https://github.com/yohn-maistre/hn-webhook',
-    summary: 'Discord webhook fetching 10 top and 10 best Hacker News stories.',
-    body: 'Simple Discord webhook for fetching 10 top and 10 best stories from Hacker News.'
+    slug: 'detak-detik',
+    title: 'Detak Detik — Indonesian civic transparency broadsheet',
+    description:
+      'Daily civic-transparency broadsheet built from public datasets with a multi-agent newsroom and interactive maps.',
+    tags: ['civic', 'indonesia', 'astro', 'svelte', 'maplibre', 'agents'],
+    url: '/projects',
+    summary:
+      'Daily civic-transparency broadsheet for Indonesia covering budgets, procurement, prices, courts, and deforestation with a PydanticAI multi-agent newsroom.',
+    body: 'Detak Detik civic transparency broadsheet Indonesia MapLibre GL Astro Svelte 5 PydanticAI LiteLLM Cloudflare Worker public data.'
+  },
+  {
+    id: 'project:en:carecompass',
+    kind: 'project',
+    lang: 'en',
+    slug: 'carecompass',
+    title: 'CareCompass — clinical triage hierarchical attention network',
+    description:
+      'Multi-Task Hierarchical Attention Network trained from scratch in PyTorch with MC Dropout uncertainty.',
+    tags: ['pytorch', 'ml', 'healthcare', 'onnx', 'fastapi'],
+    url: '/projects',
+    summary:
+      'Clinical triage MT-HAN model trained from scratch: 93.3% ± 2.3% 5-fold accuracy, psychosocial need detection, and Bayesian uncertainty via MC Dropout.',
+    body: 'CareCompass clinical triage PyTorch Multi-Task Hierarchical Attention Network MT-HAN ONNX FastAPI Streamlit MC Dropout Bayesian uncertainty.'
+  },
+  {
+    id: 'project:en:nonafiksi',
+    kind: 'project',
+    lang: 'en',
+    slug: 'nonafiksi',
+    title: 'NonaFiksi — AI-interviewed pixel-RPG story press',
+    description:
+      'Interactive story press turning personal links and life stories into playable pixel-RPG character cards and streets.',
+    tags: ['ai', 'game', 'cloudflare', 'interactive'],
+    url: '/projects',
+    summary:
+      'Interactive story press where Nona Aksara interviews visitors and generates a playable pixel-RPG home and neighborhood.',
+    body: 'NonaFiksi pixel RPG story press Cloudflare Workers Durable Objects D1 interactive storytelling.'
+  },
+  {
+    id: 'project:en:cartensz-atlas',
+    kind: 'project',
+    lang: 'en',
+    slug: 'cartensz-atlas',
+    title: 'Project Cartensz & ATLAS — multi-agent threat intelligence',
+    description:
+      'Local SetFit threat triage pipeline and seven-agent LangGraph + Neo4j + LiveKit operations orchestrator.',
+    tags: ['langgraph', 'neo4j', 'livekit', 'setfit', 'security'],
+    url: '/projects',
+    summary:
+      'Tactical threat analysis pipelines using SetFit (NusaBERT), DuckDB, LangGraph, Neo4j, LiveKit voice, and NeMo Guardrails.',
+    body: 'Project Cartensz ATLAS multi-agent threat intelligence SetFit NusaBERT LangGraph LiveKit Neo4j DuckDB NeMo Guardrails FastAPI.'
   },
   {
     id: 'project:en:portfolio',
     kind: 'project',
     lang: 'en',
     slug: 'portfolio',
-    title: 'yohn-maistre.github.io',
-    description: 'This portfolio. Astro 5, bilingual, with a voice agent (hi).',
-    tags: ['astro', 'personal'],
-    url: 'https://github.com/yohn-maistre/yohn-maistre.github.io',
-    summary: 'This portfolio site, built with Astro 5, bilingual, with a voice agent (hi from Aksara).',
-    body: 'Personal portfolio website. Astro 5, React 19, UnoCSS, bilingual EN+ID, voice agent powered by Gemini Live.'
+    title: 'yose.is-a.dev',
+    description: 'This bilingual portfolio, mind garden, media library, and live voice companion.',
+    tags: ['astro', 'react', 'voice', 'gemini-live', 'personal'],
+    url: '/',
+    summary:
+      'Personal portfolio built with Astro 5, React 19, UnoCSS, Three.js, and Aksara on Gemini 3.8 Live.',
+    body: 'yose.is-a.dev Astro 5 React 19 UnoCSS Three.js Gemini 3.8 Live voice agent bilingual EN ID media library resume.'
   }
 ]
 

@@ -12,7 +12,9 @@ const SSR_SNAPSHOT: Snapshot = {
   error: null,
   track: undefined,
   wakeAt: null,
-  isActive: false
+  isActive: false,
+  canResume: false,
+  toast: null
 }
 
 const subscribe = (fn: () => void): (() => void) => voiceStore.subscribe(fn)
