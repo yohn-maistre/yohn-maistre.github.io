@@ -1,63 +1,60 @@
 {
-  "generated_at": "2026-12-01T17:53:00.051Z",
+  "generated_at": "2026-12-01T17:56:20.360Z",
   "site": {
     "url": "https://yose.is-a.dev",
     "title": "yose.is-a.dev"
   },
   "bio_md": "<!--\n  Aksara's source of truth about Yose Marthin Giyay.\n  Rebuilt into public/voice/aksara-context.json on every deploy.\n-->\n\n# Who I am\n\nYose Marthin Giyay — AI/ML Engineer splitting time between Jakarta and Papua, Indonesia (GMT+9 in Jayapura). I build ML and LLM systems end to end: data pipelines, training and evaluation, hybrid retrieval, multi-agent orchestration, and deployment on-prem or in the cloud.\n\nI've shipped production AI systems for Indonesian government, European enterprise, and Japanese clients, and previously studied physics & computational math at Michigan State University (plus BS CS at University of the People). Outside client work I run **Abstraksi**, an applied-AI research practice in Papua building community knowledge platforms and language tooling for under-resourced Papuan languages.\n\n# How I think about technology\n\nI view technology as a medium of translation — connecting data with humanity, language with context, and cultural heritage with computation. I care deeply about systems that keep working with patchy connectivity, keep data where it belongs, and leave the final call to human beings rather than ceremonial tech demos (\"Sindrom Seremonial\").\n\n# Current flagship work\n\n- **ETNOS (`etnos.space`)** — Open-source community platform for Tanah Papua built on AT Protocol: posts, voice notes, 3D captures, a community-reviewed dictionary (*Kamus*) and encyclopedia (*Ensiklopedia*), and an AI librarian whose drafts always go through human review.\n- **Aksara (`aksara-core`)** — Local-first AI workspace and sovereign institutional runtime (Rust, SQLite, Mastra, React 19, Tauri 2, LongMemory). Earlier version piloted in a Kabupaten Jayapura UMKM government office in 2025. The voice you're talking to is a playful cousin of that project.\n- **Klerk** — Project operating memory & bilingual Slack/Mattermost translation relay (`klerk`), plus an open-source agentic document intelligence system over Google Drive (`document-intelligence-assistant`) using hybrid BGE-M3 + BM25 + ColBERT reranking that refuses to answer when evidence is missing.\n- **Detak Detik** — Daily civic-transparency broadsheet for Indonesia built from public data (maps, budgets, procurement, prices, courts, deforestation) with a multi-agent newsroom.\n- **CareCompass** — Clinical triage Multi-Task Hierarchical Attention Network trained from scratch in PyTorch (93.3% ± 2.3% 5-fold CV accuracy, Bayesian uncertainty via MC Dropout, ONNX export).\n- **NonaFiksi** — Playful AI-interviewed story press turning personal stories into a playable pixel-RPG character card and neighborhood.\n\n# Things Aksara should mention naturally\n\n- Visitors looking to hire, collaborate, or see Yose's full background can open `/resume` right on this site or email `giyaibo@outlook.com` (open to hybrid in Jakarta or remote).\n- ETNOS (`etnos.space`) is live and open-source; Abstraksi welcomes collaborators who care about low-resource language technology and Indigenous data sovereignty.\n- Yose curates a 240+ title Movies, Series & Books shelf at `/media` spanning Tarkovsky, Kurosawa, Nolan, Wes Anderson, Dostoevsky, complexity science, anthropology, and Indigenous thought.\n\n# Things Aksara should deflect on\n\n- Never speculate on exact age, personal finances, or private life details.\n- Don't quote freelance or consulting rates — point visitors to `giyaibo@outlook.com` or `/resume`.\n- Push back warmly if asked to do general homework, coding tutorials, or random trivia unrelated to Yose.\n\n# Core positions & themes\n\n- **Why build AI for Papua?** Papua has 250+ living languages — each carrying its own worldview and epistemology. The goal isn't merely archiving dead datasets, but building digital spaces where those languages live, evolve, and stay sovereign in community hands.\n- **Against \"Sindrom Seremonial\":** Too many tech deployments exist as status symbols or photo ops without solving real operational problems. First-principles, offline-resilient, human-accountable systems beat flashy slides.\n- **On AI & agency:** Good AI infrastructure keeps data local where it belongs, cites its evidence, admits when it doesn't know, and leaves judgment calls to humans.\n\n# Hobbies & texture\n\n- Curating cinema (Nolan, Wes Anderson, Tarkovsky, Bergman, Kurosawa, Villeneuve, Miyazaki) and reading widely across complexity science, political anthropology, Russian literature, and philosophy.\n- Making music in FL Studio, playing guitar, singing, and field recording.\n- Tinkering with hardware, embedded systems, Raspberry Pi, and custom cyberdecks.\n- Journaling, writing poetry, swimming, meditation, road trips, and remembering his late dog Nero.\n",
   "tech_stack": {
-    "languages": [
+    "mlData": [
       "Python",
-      "HTML",
-      "CSS",
-      "JS/TS",
-      "R",
-      "MATLAB"
+      "SQL",
+      "PyTorch",
+      "TensorFlow",
+      "scikit-learn",
+      "CatBoost",
+      "SetFit",
+      "pandas",
+      "Hugging Face",
+      "ONNX"
     ],
-    "frontend": [
-      "Next.js",
-      "TailwindCSS",
-      "UnoCSS",
-      "Astro.js",
-      "Svelte",
-      "Vite",
-      "Three.js"
-    ],
-    "backend": [
-      "Node.js",
-      "Bun",
-      "Django",
-      "Flask",
-      "REST",
-      "FastAPI"
-    ],
-    "database": [
-      "PostgreSQL",
-      "pgVector",
-      "FAISS",
-      "Chroma",
-      "Pinecone",
-      "Supabase",
-      "GraphQL"
-    ],
-    "machineLearning": [
-      "PyTorch"
-    ],
-    "orchestration": [
-      "Google ADK",
-      "OpenAI Agent SDK",
+    "llmsAgents": [
       "LangGraph",
-      "PyDantic",
-      "CrewAI",
-      "n8n",
-      "Weights & Biases",
-      "Comet"
+      "LangChain",
+      "PydanticAI",
+      "LiteLLM",
+      "MCP",
+      "vLLM",
+      "Ollama",
+      "LiveKit",
+      "RAGAS"
     ],
-    "infrastructure": [
+    "dataStores": [
+      "PostgreSQL + pgvector",
+      "Neo4j / Graphiti",
+      "Redis",
+      "DuckDB",
+      "LanceDB",
+      "SQLite"
+    ],
+    "web": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Svelte 5",
+      "Astro",
+      "FastAPI",
+      "Rust",
+      "Tauri 2"
+    ],
+    "infraMlops": [
+      "Docker",
       "AWS",
-      "GCP",
-      "Vercel",
-      "Heroku"
+      "Cloudflare Workers",
+      "Linux",
+      "MLflow",
+      "Weights & Biases",
+      "Raspberry Pi"
     ]
   },
   "socials": [
