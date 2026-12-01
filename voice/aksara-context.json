@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-28T03:43:11.554Z",
+  "generated_at": "2026-12-01T17:52:54.426Z",
   "site": {
     "url": "https://yose.is-a.dev",
     "title": "yose.is-a.dev"
@@ -179,6 +179,70 @@
       "excerpt": "import { Steps, Aside, Tabs, TabItem } from '@yohn-maistre/astro-pure-fork/user' Fine-tuning TTS Models: A Practical Guide This is a straight-to-the-point guide on fine-tuning Text-to-Speech (TTS) models. We'll be using Unsloth to speed up the process. The goal is to customize a TTS model for a specific voice or style. Fine-tuning vs. Zero-shot <Aside type='note' Zero-shot cloning is fast but often robotic. It captures tone but not the nuances of speech. Fine-tuning is more involved but produces a much more realistic and expressive voice. </Aside Model Selection Smaller models are generally better for TTS due to lower latency. Models under 3B parameters are a good starting point. <Tabs <TabItem label='Sesame-CSM (1B)' CSM-1B is a base model. It needs audio context for each…"
     },
     {
+      "slug": "garden/gen-ai/text-to-speech-fine-tuning",
+      "lang": "en",
+      "title": "Fine-tuning TTS Models",
+      "description": "A technical guide to fine-tuning Text-to-Speech (TTS) models with Unsloth.",
+      "tags": [],
+      "excerpt": "import { Steps, Aside, Tabs, TabItem } from '@yohn-maistre/astro-pure-fork/user' Fine-tuning TTS Models: A Practical Guide This is a straight-to-the-point guide on fine-tuning Text-to-Speech (TTS) models. We'll be using Unsloth to speed up the process. The goal is to customize a TTS model for a specific voice or style. Fine-tuning vs. Zero-shot <Aside type='note' Zero-shot cloning is fast but often robotic. It captures tone but not the nuances of speech. Fine-tuning is more involved but produces a much more realistic and expressive voice. </Aside Model Selection Smaller models are generally better for TTS due to lower latency. Models under 3B parameters are a good starting point. <Tabs <TabItem label='Sesame-CSM (1B)' CSM-1B is a base model. It needs audio context for each…"
+    },
+    {
+      "slug": "garden/psychology/marketing",
+      "lang": "en",
+      "title": "Marketing",
+      "description": "How to drive SaaS product adoption article is nice.",
+      "tags": [],
+      "excerpt": "How to drive SaaS product adoption article is nice. Think Poolsuite does marketing incredibly well. All the products they release evoke emotion. One way to do launches with possible virality is rewarding people who retweet with potential to win some amazing reward like life time subscription. Nice ads - Kyrö Distillery: Presented by a naked man - Introducing Descript Nice company Twitter accounts - Poolsuite Notes - Every startup should focus on its inbound and outbound strategies. - Inbound Marketing: Publish great content (blog posts, white papers, videos, resources things people will find genuinely useful) across the web on topics related to your service so that users find you. Out the most compelling resources behind a lead form that helps…"
+    },
+    {
+      "slug": "garden/psychology/addiction",
+      "lang": "en",
+      "title": "Addiction",
+      "description": "This video I feel summarizes addiction quite well.",
+      "tags": [],
+      "excerpt": "This video I feel summarizes addiction quite well. Notes - If you were perfectly healthy and wealthy and just as lazy as hell you might be able to just hire someone to carry you around to every anywhere you wanted to go, do anything that needed to be done, lift anything that needed to be lifted. This would have serious effects on your body, you'd lose muscle mass and become weaker and weaker over time to the point where you'd not just want your helper to carry, do, and lift everything, you would need that help. If your helper left you'd either hire a new one or struggle to get up off your ass and recover from the mess you'd…"
+    },
+    {
+      "slug": "garden/psychology/biases",
+      "lang": "en",
+      "title": "Biases",
+      "description": "Notes and resources about Biases.",
+      "tags": [],
+      "excerpt": "Refs - Dunning–Kruger effect - The less you know about something, the more likely you are to think there isn't much to know about it. - Negativity bias - Notion that, even when of equal intensity, things of a more negative nature (e.g. unpleasant thoughts, emotions, or social interactions; harmful/traumatic events) have a greater effect on one's psychological state and processes than neutral or positive things. In theory it protects you to from forgetting things that could harm you, and helps you notice potentially dangerous situations. Links - List of biases that cloud our judgement - Cognitive biases to learn (so you can think clearly and make better decisions) (2021) - Guide to cognitive biases (HN) - 50 cognitive biases…"
+    },
+    {
+      "slug": "garden/psychology/decision-making",
+      "lang": "en",
+      "title": "Decision making",
+      "description": "Try Amazon Leadership Principles as a framework for making better decisions.",
+      "tags": [],
+      "excerpt": "Try Amazon Leadership Principles as a framework for making better decisions. Notes - Obama used 'decision memos' with choices of: 1. agree. 2. disagree 3. let's discuss - Never judge a decision just by its outcome as there are many unknowns. - Good decisions are made by groups, great decisions are made by individuals. When risk mitigation is the key, committees work well. When upside creation is the goal, the smaller the circle the better. - Don't make decisions purely on instinct. Links - What Really Drives Our Decision-Making? (2019) - Things to consider when making a decision - How to Make Decisions: A Guide for When You Can't Choose - Making the case to decision makers: the presentation format…"
+    },
+    {
+      "slug": "garden/psychology/negotiating",
+      "lang": "en",
+      "title": "Negotiating",
+      "description": "2. Propose your result + a ton of wild unreasonable additions.",
+      "tags": [],
+      "excerpt": "Notes - Start off with a strong position, then negotiate back to the place where you want it to be. - In short: 1. Know what result you want. 2. Propose your result + a ton of wild unreasonable additions. 3. Your opponent gets all disheveled by the unreasonable additions. 4. You 'compromise' by walking back to what you want. You opponent gets a win and you get what you wanted all along. - It doesn’t matter what you were paid at your previous gig, and don’t answer if they ask. - My current compensation is part of the reason why am looking into other opportunities. - Never overplay your hand when negotiating a major deal -- especially not against…"
+    },
+    {
+      "slug": "garden/psychology/psychology",
+      "lang": "en",
+      "title": "Psychology",
+      "description": "Notes and resources about Psychology.",
+      "tags": [],
+      "excerpt": "Notes - To fix unconscious issues one must make them conscious- by experiencing them, rather than turning away because they make one uncomfortable. Have to push through the fear. Links - Derren Brown Advertising Agency Task - Best be aware of the power that advertising has on day to day life. - Stan Grof, 'the depths of the psyche' (2019) - Celeste Kidd - NeurIPS 2019 - How to Know (Summary) - The Generalizability Crisis (2020) - Cognitive Biases in Software Development (HN) - Signaling as a Service (2020) (HN) - Psychopath Code - Cracking The Predators That Stalk Us - The Century of the Self documentary (2002) - Dopamine is not addictive (2017) (HN) - The mechanics and psychology…"
+    },
+    {
+      "slug": "garden/data-science/data-science",
+      "lang": "en",
+      "title": "Data Science",
+      "description": "Equals, Tably, DataStation, Datasette are neat. Want to learn scikit-learn libraries more.",
+      "tags": [],
+      "excerpt": "Equals, Tably, DataStation, Datasette are neat. Want to learn scikit-learn libraries more. Notes - If you can solve a problem with a simple heuristic, do that. Sometimes you don't need machine learning. - Data is not always useful and it doesn't matter how much of it you have. There’s no mathematical tool to tell you if your hypothesis is true; you can only see whether it is consistent with the data, and if the data is sparse or unclear, your conclusions are uncertain. - By writing the data generating process first, and therefore knowing parameters, you can get more confidence that your model is well constructed. - Building a data pipeline in 2020 is like building a bridge in the…"
+    },
+    {
       "slug": "garden/data-science/datasette",
       "lang": "en",
       "title": "Datasette",
@@ -211,124 +275,60 @@
       "excerpt": "--- title: Apache Kafka --- This talk is good intro. Notes - Same goes with all the Kafka usage, making development literally Kafkaesque. The data eventually flows through your microservice landscape, being eventually consistent and performance issues become a whole different nightmare. Yea, maybe I just didn't read enough of the documentation but maybe your 1500 users per month web-app doesn't need 7 microservices and Kafka as single source of truth, all hold together by 8 developers. Links - Confluent - Complete Event Streaming Platform For Apache Kafka. - Kafka ecosystem ... but step by step - Playground for Kafka/Confluent Docker experimentations - Goka - Compact yet powerful distributed stream processing library for Apache Kafka written in Go. - Streams…"
     },
     {
-      "slug": "garden/data-science/data-science",
+      "slug": "garden/programming-languages/zig/zig",
       "lang": "en",
-      "title": "Data Science",
-      "description": "Equals, Tably, DataStation, Datasette are neat. Want to learn scikit-learn libraries more.",
+      "title": "Zig",
+      "description": "Ziglings is nice for learning.",
       "tags": [],
-      "excerpt": "Equals, Tably, DataStation, Datasette are neat. Want to learn scikit-learn libraries more. Notes - If you can solve a problem with a simple heuristic, do that. Sometimes you don't need machine learning. - Data is not always useful and it doesn't matter how much of it you have. There’s no mathematical tool to tell you if your hypothesis is true; you can only see whether it is consistent with the data, and if the data is sparse or unclear, your conclusions are uncertain. - By writing the data generating process first, and therefore knowing parameters, you can get more confidence that your model is well constructed. - Building a data pipeline in 2020 is like building a bridge in the…"
+      "excerpt": "--- title: Zig --- Ziglings is nice for learning. Notes - Zig compiler pipeline is: tokenize - parse - astgen - sema - codegen - Automatic error unions, required error handling, errdefer, and the try keyword really give Zig my favorite error handling feel of any language. - Types are values in zig, this means that to create generic functions you pass the type as an argument and change the function logic based on that. This is also possible thanks to another feature, running code at compile time with comptime. - Zig has good \"surface area minimalism\". comptime is just one keyword, but it replaces the entire C preprocessor (well, mostly), a template/generics system, type reflection, and probably a few…"
     },
     {
-      "slug": "garden/psychology/psychology",
+      "slug": "garden/programming-languages/zig/zig-libraries",
       "lang": "en",
-      "title": "Psychology",
-      "description": "Notes and resources about Psychology.",
+      "title": "Zig libraries",
+      "description": "Notes and resources about Zig libraries.",
       "tags": [],
-      "excerpt": "Notes - To fix unconscious issues one must make them conscious- by experiencing them, rather than turning away because they make one uncomfortable. Have to push through the fear. Links - Derren Brown Advertising Agency Task - Best be aware of the power that advertising has on day to day life. - Stan Grof, 'the depths of the psyche' (2019) - Celeste Kidd - NeurIPS 2019 - How to Know (Summary) - The Generalizability Crisis (2020) - Cognitive Biases in Software Development (HN) - Signaling as a Service (2020) (HN) - Psychopath Code - Cracking The Predators That Stalk Us - The Century of the Self documentary (2002) - Dopamine is not addictive (2017) (HN) - The mechanics and psychology…"
+      "excerpt": "CLI - parg - Lightweight argument parser for Zig. - zig-clap - Simple command line argument parsing library. - Zig Argument Parser - Simple-to-use argument parser with struct-based config. - mibu - Pure Zig library for low-level terminal manipulation. - zig-cli - Simple package for building command line apps in Zig. - zig-arg - clap-rs inspired arg parser library for zig that supports both subcommand, nested subcommand and flag. Web - h11 - HTTP/1.1 parser for Zig. - Routez - HTTP server for Zig. - Apple Pie - Basic HTTP server implementation in Zig. - ZHP - HTTP server written in Zig. - Zig Network - Small network abstraction layer around TCP & UDP. - zig-serve - Server implementations for…"
     },
     {
-      "slug": "garden/psychology/marketing",
+      "slug": "garden/programming-languages/python/python-libraries/numpy",
       "lang": "en",
-      "title": "Marketing",
-      "description": "How to drive SaaS product adoption article is nice.",
+      "title": "NumPy",
+      "description": "Notes and resources about NumPy.",
       "tags": [],
-      "excerpt": "How to drive SaaS product adoption article is nice. Think Poolsuite does marketing incredibly well. All the products they release evoke emotion. One way to do launches with possible virality is rewarding people who retweet with potential to win some amazing reward like life time subscription. Nice ads - Kyrö Distillery: Presented by a naked man - Introducing Descript Nice company Twitter accounts - Poolsuite Notes - Every startup should focus on its inbound and outbound strategies. - Inbound Marketing: Publish great content (blog posts, white papers, videos, resources things people will find genuinely useful) across the web on topics related to your service so that users find you. Out the most compelling resources behind a lead form that helps…"
+      "excerpt": "--- title: NumPy --- Links - NumPy: the absolute basics for beginners - 100 numpy exercises (100% complete) - From Python to Numpy (2017) (Code) - MinPy - NumPy interface with mixed backend execution. - NumCpp - C++ implementation of the Python Numpy library. - Math to Code - Interactive Python tutorial to teach engineers how to read and implement math using the NumPy library. (HN) - Quaternions in NumPy - Add built-in support for quaternions to numpy. - Array programming with NumPy (2020) (HN) - Python Numpy Tutorial (with Jupyter and Colab) - nptyping - Type hints for Numpy. - NumPy Illustrated: The Visual Guide to NumPy (2020) - A Visual Intro to NumPy and Data Representation - RipTable…"
     },
     {
-      "slug": "garden/psychology/decision-making",
+      "slug": "garden/programming-languages/python/python-libraries/django",
       "lang": "en",
-      "title": "Decision making",
-      "description": "Try Amazon Leadership Principles as a framework for making better decisions.",
+      "title": "Django",
+      "description": "2. Run ./manage makemigrations to create migration from changed models. (can run ./manage makemigrations -n <migration-name> to give it custom name).",
       "tags": [],
-      "excerpt": "Try Amazon Leadership Principles as a framework for making better decisions. Notes - Obama used 'decision memos' with choices of: 1. agree. 2. disagree 3. let's discuss - Never judge a decision just by its outcome as there are many unknowns. - Good decisions are made by groups, great decisions are made by individuals. When risk mitigation is the key, committees work well. When upside creation is the goal, the smaller the circle the better. - Don't make decisions purely on instinct. Links - What Really Drives Our Decision-Making? (2019) - Things to consider when making a decision - How to Make Decisions: A Guide for When You Can't Choose - Making the case to decision makers: the presentation format…"
+      "excerpt": "--- title: Django --- OSS Django Apps - Django Rest Framework + Next.js + Tailwind Notes - Make migration (where ./manage is a script that wraps over python manage.py): 1. Change model. Add/remove fields etc. 2. Run ./manage makemigrations to create migration from changed models. (can run ./manage makemigrations -n <migration-name to give it custom name). 3. Migration file is created. Run ./manage migrate to apply - Run tests: - ./manage test = run all tests - ./manage test -k path.to.test = run specific test. can also run some function from the test inside the file with another .. - Migrate down/up: ./manage migrate <app <migration-number - Make empty migration: ./manage makemigrations --empty <name-of-migration <app - Rewrote the Pegasus teams…"
     },
     {
-      "slug": "garden/psychology/biases",
+      "slug": "garden/programming-languages/python/python-libraries/python-libraries",
       "lang": "en",
-      "title": "Biases",
-      "description": "Notes and resources about Biases.",
+      "title": "Python libraries",
+      "description": "atoti & Cookiecutter Poetry templates seem nice. Robyn seems like a nice web library.",
       "tags": [],
-      "excerpt": "Refs - Dunning–Kruger effect - The less you know about something, the more likely you are to think there isn't much to know about it. - Negativity bias - Notion that, even when of equal intensity, things of a more negative nature (e.g. unpleasant thoughts, emotions, or social interactions; harmful/traumatic events) have a greater effect on one's psychological state and processes than neutral or positive things. In theory it protects you to from forgetting things that could harm you, and helps you notice potentially dangerous situations. Links - List of biases that cloud our judgement - Cognitive biases to learn (so you can think clearly and make better decisions) (2021) - Guide to cognitive biases (HN) - 50 cognitive biases…"
+      "excerpt": "atoti & Cookiecutter Poetry templates seem nice. Robyn seems like a nice web library. Web - Robyn - Async python web server written in rust. - Xpresso - Composable Python ASGI web framework. - aiosonic - Very fast Python asyncio http client. - BlackSheep - Fast ASGI web framework and HTTP client for Python asyncio. - urllib3 - Python HTTP library with thread-safe connection pooling, file post support, user friendly, and more. - Bottle - Fast and simple micro-framework for python web-applications. (Docs) - Pyramid - Small, fast, down-to-earth, open source Python web framework. - Dash - Analytical Web Apps for Python. No JavaScript Required. (Web) (Awesome) - web.py - Web framework for python that is as simple as it…"
     },
     {
-      "slug": "garden/psychology/addiction",
+      "slug": "garden/programming-languages/python/python-libraries/dask",
       "lang": "en",
-      "title": "Addiction",
-      "description": "This video I feel summarizes addiction quite well.",
+      "title": "Dask",
+      "description": "Notes and resources about Dask.",
       "tags": [],
-      "excerpt": "This video I feel summarizes addiction quite well. Notes - If you were perfectly healthy and wealthy and just as lazy as hell you might be able to just hire someone to carry you around to every anywhere you wanted to go, do anything that needed to be done, lift anything that needed to be lifted. This would have serious effects on your body, you'd lose muscle mass and become weaker and weaker over time to the point where you'd not just want your helper to carry, do, and lift everything, you would need that help. If your helper left you'd either hire a new one or struggle to get up off your ass and recover from the mess you'd…"
+      "excerpt": "--- title: Dask --- Parallel computing with task scheduling. Links - Dask Tutorial (Code) - Deploy Dask on Job Queueing systems - Dask Gateway - Provides a secure, multi-tenant server for managing Dask clusters. - Jim Crist: Introducting Dask-Gateway: Dask clusters as a service (2019) - Distributed - Distributed task scheduler for Dask. - dask-ml - Scalable Machine Learning with Dask. - Tom Augspurger: Scalable Machine Learning with Dask (2019) - Data Processing with Dask (2020) - Dask Updates 2020 - Deploying and Scaling Data Science Tools on Distributed Systems (2020) - dask-sql - SQL Engine for Dask. (Web) - Coiled: Dask for Everyone, Everywhere (2020) - Coiled - Scaling Python Simply. - Coiled Cloud - Runtime vs Scheduler: Analyzing…"
     },
     {
-      "slug": "garden/psychology/negotiating",
+      "slug": "garden/programming-languages/python/python-libraries/fastapi",
       "lang": "en",
-      "title": "Negotiating",
-      "description": "2. Propose your result + a ton of wild unreasonable additions.",
+      "title": "FastAPI",
+      "description": "Notes and resources about FastAPI.",
       "tags": [],
-      "excerpt": "Notes - Start off with a strong position, then negotiate back to the place where you want it to be. - In short: 1. Know what result you want. 2. Propose your result + a ton of wild unreasonable additions. 3. Your opponent gets all disheveled by the unreasonable additions. 4. You 'compromise' by walking back to what you want. You opponent gets a win and you get what you wanted all along. - It doesn’t matter what you were paid at your previous gig, and don’t answer if they ask. - My current compensation is part of the reason why am looking into other opportunities. - Never overplay your hand when negotiating a major deal -- especially not against…"
-    },
-    {
-      "slug": "garden/privacy/privacy",
-      "lang": "en",
-      "title": "Privacy",
-      "description": "I try to be aware of my digital fingerprint on the Internet. Who owns the data I create and the data traces I leave.",
-      "tags": [],
-      "excerpt": "I try to be aware of my digital fingerprint on the Internet. Who owns the data I create and the data traces I leave. And I have deep interest in Differential privacy and Homomorphic encryption. Notes - Facebook is not a private nor a secure platform for sharing sensitive information. Every character that you type into their text boxes is immediately parsed and sent to their servers, regardless of whether you actually complete a post and submit it. - Marketing most importantly is about establishing wants that you didn't have. - Apple spent the entire summer telling the public that they were confident they could resist government pressure, when defending their CSAM scanning system. Today they’re pulling voting guides from…"
-    },
-    {
-      "slug": "garden/privacy/tor",
-      "lang": "en",
-      "title": "Tor Project",
-      "description": "Notes and resources about Tor Project.",
-      "tags": [],
-      "excerpt": "--- title: Tor Project --- Notes - For users wanting to prevent their ISP from sniffing around then tor works as intended. Against advertisers it also work decently as a self cleaning browsers that constantly change its IP address. - For developers and sysadmins that want to get an outside look at their own services or investigate third party websites (like fraudulent lookalike) it work pretty effective with some caveats. - It also works mostly fine against national and ISP firewalls that is intended to censor citizens and lead people away from places which the state has declared unsuited for its population. - Against police force it seem to mostly work as a free tool that get used by criminals…"
-    },
-    {
-      "slug": "garden/privacy/adblocking",
-      "lang": "en",
-      "title": "Ad blocking",
-      "description": "Notes and resources about Ad blocking.",
-      "tags": [],
-      "excerpt": "Links - Pi-hole - Network-wide ad blocking via your own Linux hardware. (Docs) (Docs Code) (Code) - Pi-hole in a docker container - Hosts - Extending and consolidating hosts files from several well-curated sources. - Bromite - Chromium plus ad blocking and privacy enhancements; take back your browser. - Resilience - Ad blocker for your computer. - Ad Block engine in Rust - Native Rust module for Adblock Plus syntax (e.g. EasyList, EasyPrivacy) filter parsing and matching. - Ad blocking with Raspberry Pi and Pi-hole (2020) (HN) - Hole Stats - Follow up and manage the status of your Pi-hole with this simple macOS app that lives in your menu bar. - Pi Stats - macOS app to visualize Pi-hole…"
-    },
-    {
-      "slug": "garden/privacy/self-hosting",
-      "lang": "en",
-      "title": "Self hosting",
-      "description": "Notes and resources about Self hosting.",
-      "tags": [],
-      "excerpt": "Links - Lobsters: What are you self hosting? (2021) (2019 version) (2020 version) - Ask HN: What do you self-host? (2019) - List of \"only yours\" cloud services for everyday needs - Reddit: List what you have self hosted? (2020) - Install 70+ self-hosted apps and services via HomelabOS with one command - The Homebrewserver Club (HN) - linx-server - Self-hosted file/media sharing website. - Traefik v2 - Advanced Config with Examples (2020) - Self-Hosted Homelab Website (HN) - Awesome Self Hosted - Awesome-Self-Hosted - List of Free Software network services and web applications which can be hosted on your own servers. - Use managed services. Please. (2020) (Lobsters) - Screw it, I’ll host it myself (2021) (HN) - Forem…"
-    },
-    {
-      "slug": "garden/privacy/freedom",
-      "lang": "en",
-      "title": "Freedom",
-      "description": "Notes and resources about Freedom.",
-      "tags": [],
-      "excerpt": "Links - Modern Mind Control: Public Opinion Manipulation in Our Online World - Number of journalists in jail reaches global high (2021) (HN)"
-    },
-    {
-      "slug": "garden/gen-ai/text-to-speech-fine-tuning",
-      "lang": "en",
-      "title": "Fine-tuning TTS Models",
-      "description": "A technical guide to fine-tuning Text-to-Speech (TTS) models with Unsloth.",
-      "tags": [],
-      "excerpt": "import { Steps, Aside, Tabs, TabItem } from '@yohn-maistre/astro-pure-fork/user' Fine-tuning TTS Models: A Practical Guide This is a straight-to-the-point guide on fine-tuning Text-to-Speech (TTS) models. We'll be using Unsloth to speed up the process. The goal is to customize a TTS model for a specific voice or style. Fine-tuning vs. Zero-shot <Aside type='note' Zero-shot cloning is fast but often robotic. It captures tone but not the nuances of speech. Fine-tuning is more involved but produces a much more realistic and expressive voice. </Aside Model Selection Smaller models are generally better for TTS due to lower latency. Models under 3B parameters are a good starting point. <Tabs <TabItem label='Sesame-CSM (1B)' CSM-1B is a base model. It needs audio context for each…"
-    },
-    {
-      "slug": "garden/physics/quantum-physics",
-      "lang": "en",
-      "title": "Quantum physics",
-      "description": "Notes and resources about Quantum physics.",
-      "tags": [],
-      "excerpt": "Notes - This is the reason why the word observer is cursed. Because it leads to people to conclude consciousness and other wrong concepts are associated with the results. All that happens is a measurement, an interaction or interference, so no, you dont need a conscious observer, because the act of measurement is what interacts with the wave function, it happens irregardless of being made by a dog, a tardigrade or a computer, because anything that measures the wave function is interfering with it. - If you have just one half of an entangled pair, it is impossible to know if the other has been measured, even if you measure your half. - Quantum teleportation requires entanglement, but the communication…"
-    },
-    {
-      "slug": "garden/physics/quantum-gravity",
-      "lang": "en",
-      "title": "Quantum gravity",
-      "description": "Notes and resources about Quantum gravity.",
-      "tags": [],
-      "excerpt": "--- title: Quantum gravity --- Links - Loop Quantum Gravity Explained (2019) - What is loop quantum gravity and how does it differ from String Theory? - String Theory Meets Loop Quantum Gravity - Is This Geometric Structure The Theory Of Everything? (2018) - QISS Virtual Seminar: Eugenio Bianchi (2020) - Quantum Gravity | The Search For a Theory of Everything (2020) - How To Test Quantum Gravity (2020) - Physical Warp Drives (2021) (HN) - Mathematicians Prove 2D Version of Quantum Gravity Really Works (2021) (Reddit)"
+      "excerpt": "--- title: FastAPI --- Links - FastAPI-MVC - Generate customizable FastAPI projects. (HN) - FastAPI Nano - Minimalistic and extensible FastAPI template that incorporates divisional pattern architecture with divisional folder structure. - FastAPI client generator - Sebastián Ramírez's Blog (Code) - Full Stack FastAPI and PostgreSQL - Base Project Generator - FastAPI + React - Cookiecutter Template for FastAPI + React Projects. Using PostgreSQL, SQLAlchemy, and Docker. - Brif - Boilerplate tool based on Docker and FastAPI, designed to streamline the development and deployment of IIIF compliant platforms. - On FastAPI (2020) - SQLAlchemy Admin for Starlette/FastAPI - FastAPI Events - Event dispatching/handling library for FastAPI, and Starlette. - FastAPI Blog backend - FastAPI backend for blog with OpenTelemtry and…"
     }
   ]
 }
